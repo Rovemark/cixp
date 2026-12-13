@@ -1,6 +1,6 @@
 # The CIXP Manifesto · Below the forest floor
 
-![An illustration of fungal threads connecting tree roots](assets/forest.png)
+![An illustration of fungal threads connecting tree roots](assets/roots.jpg)
 
 [Whitepaper](docs/whitepaper.en.md) · [Run the lab](docs/en.md) · [Brazilian Portuguese edition](MANIFESTO.md)
 

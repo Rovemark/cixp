@@ -6,7 +6,7 @@ Research edition 2 · CIXP 0.0.1 · December 2026 · Conceived by Andre Ambrósi
 
 [Whitepaper and manifesto in PDF](CIXP-Whitepaper-EN.pdf) · [Manifesto](../MANIFESTO.en.md) · [Guide](en.md) · [Wire specification](../spec/cache-lab.md)
 
-![Artistic interpretation of roots and mycelium](../assets/forest.png)
+![Artistic interpretation of roots and mycelium](../assets/roots.jpg)
 
 ## What survives disconnection?
 

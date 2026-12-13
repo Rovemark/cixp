@@ -1,6 +1,6 @@
 # Manifesto CIXP · O que atravessa a terra
 
-![Ilustração de raízes ligadas por filamentos de fungos](assets/forest.png)
+![Ilustração de raízes ligadas por filamentos de fungos](assets/roots.jpg)
 
 [English edition](MANIFESTO.en.md) · [Whitepaper](docs/whitepaper.md) · [Laboratório](docs/guia.md)
 

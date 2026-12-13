@@ -6,7 +6,7 @@ Idealização de Andre Ambrósio · Rovemark
 
 [PDF com o manifesto](CIXP-Whitepaper-PT.pdf) · [Manifesto](../MANIFESTO.md) · [Guia do laboratório](guia.md) · [Especificação](../spec/cache-lab.md)
 
-![Ilustração artística de raízes e micélio](../assets/forest.png)
+![Ilustração artística de raízes e micélio](../assets/roots.jpg)
 
 ## Da floresta à hipótese
 
