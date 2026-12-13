@@ -78,4 +78,4 @@ Um dia, alguém vai abrir uma ferramenta que nunca ouvimos mencionar e trabalhar
 
 **É para essa pessoa que estamos construindo o CIXP.**
 
-*Projeto CIXP · Idealização de Andre Ambrósio · Rovemark*
+*Projeto CIXP · Criado pela Rovemark*

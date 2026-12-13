@@ -44,4 +44,12 @@ Every image in the README is an HTML page in `brand/readme-src/` rendered by hea
 bash brand/readme-src/render.sh   # needs Google Chrome and ImageMagick 7
 ```
 
+## Whitepaper PDFs
+
+Both PDFs in `docs/` are printed from the manifesto and the whitepaper, so an edit to either Markdown file should be followed by a rebuild. The layout is in [whitepaper.css](print-src/whitepaper.css).
+
+```sh
+node brand/print-src/build-pdf.mjs   # needs Node.js 22+ and Google Chrome; pass en or pt for one edition
+```
+
 Fonts are in `site/fonts/` under the SIL Open Font License ([Manrope](../site/fonts/Manrope-OFL.txt), [IBM Plex Mono](../site/fonts/IBMPlexMono-OFL.txt)).

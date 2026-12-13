@@ -2,7 +2,7 @@
 
 **Collective Intelligence Exchange Protocol**
 
-Research edition 2 · CIXP 0.0.1 · December 2026 · Conceived by Andre Ambrósio at Rovemark
+Research edition 2 · CIXP 0.0.1 · December 2026 · Created by Rovemark
 
 [Whitepaper and manifesto in PDF](CIXP-Whitepaper-EN.pdf) · [Manifesto](../MANIFESTO.en.md) · [Guide](en.md) · [Wire specification](../spec/cache-lab.md)
 

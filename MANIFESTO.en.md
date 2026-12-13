@@ -78,4 +78,4 @@ Someday a person will open a tool we have never heard of to work on a problem we
 
 **We are building CIXP for that person.**
 
-*CIXP · Conceived by Andre Ambrósio at Rovemark*
+*CIXP · Created by Rovemark*

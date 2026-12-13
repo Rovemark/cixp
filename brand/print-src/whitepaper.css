@@ -1,0 +1,52 @@
+/* Print layout for the whitepaper PDF. Tokens and fonts come from site/brand.css. */
+@page{
+  size:A4;margin:24mm 20mm 22mm;background:#f6f3ec;
+  @top-left{font:400 6.5pt/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#2442d1;vertical-align:bottom;padding-bottom:5mm}
+  @top-right{font:400 6.5pt/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#5f6470;vertical-align:bottom;padding-bottom:5mm}
+  @bottom-left{font:400 6.5pt/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#5f6470;vertical-align:top;padding-top:5mm}
+  @bottom-right{font:400 6.5pt/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#5f6470;vertical-align:top;padding-top:5mm}
+}
+@page cover{margin:0;background:#05070d;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#f6f3ec;font:400 9.6pt/1.62 var(--sans);color:#1b1e25}
+
+.cover{page:cover;position:relative;width:210mm;height:297mm;overflow:hidden;background:#05070d;color:var(--ivory)}
+.cover .art{position:absolute;left:50%;bottom:6mm;width:300mm;transform:translateX(-50%)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(#05070d 0%,#05070d 36%,rgba(5,7,13,0) 56%,rgba(5,7,13,0) 80%,#05070d 92%)}
+.cover header,.cover .title,.cover footer{position:absolute;left:20mm;right:20mm;z-index:1}
+.cover header{top:18mm;display:flex;justify-content:space-between;align-items:center;font:400 7pt/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-band-muted)}
+.cover .logo{height:9mm;width:auto}
+.cover .title{top:52mm}
+.cover .eyebrow{color:#aeb9ff}
+.cover h1{margin-top:7mm;font-size:34pt;line-height:1.04;max-width:150mm;color:#fff}
+.cover .kind{margin-top:7mm;font-size:12pt;color:var(--on-band-muted)}
+.cover footer{bottom:16mm;display:flex;justify-content:space-between;padding-top:5mm;border-top:1px solid rgba(255,255,255,.18);font:400 7pt/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#d8dcea}
+
+.chapter{break-before:page}
+.manifesto{page:manifesto}
+.whitepaper{page:whitepaper}
+.chapter>.eyebrow{font-size:7pt;margin-bottom:5mm}
+h2{font-size:22pt;line-height:1.1;color:var(--graphite);margin-bottom:7mm;break-after:avoid}
+h3{font-size:10.5pt;font-weight:600;letter-spacing:-.01em;color:var(--graphite);margin:6mm 0 2mm;break-after:avoid}
+p{margin:0 0 3mm;orphans:3;widows:3}
+strong{font-weight:600;color:var(--graphite)}
+em{font-style:italic}
+a{color:var(--blue-strong);text-decoration:none}
+code{font:400 .9em var(--mono);background:#ebe6da;border-radius:2px;padding:0 .25em}
+
+.manifesto p{font-size:10.4pt;line-height:1.66}
+.manifesto p.pull{margin-top:6mm;padding:1mm 0 1mm 5mm;border-left:2px solid var(--blue);font-size:11.5pt;font-weight:500;line-height:1.55;color:var(--blue-strong)}
+.manifesto p.pull strong{color:inherit}
+p.lead{font-size:10.6pt;line-height:1.6;color:var(--graphite)}
+
+figure{margin:2mm 0 6mm;break-inside:avoid}
+figure img{display:block;width:100%;height:auto;border-radius:3mm}
+.whitepaper figure img{border:1px solid rgba(17,19,24,.12);box-shadow:0 1mm 4mm rgba(17,19,24,.08)}
+figure.wide{margin-bottom:7mm}
+
+table{width:100%;border-collapse:collapse;margin:3mm 0 6mm;font-size:8.4pt;line-height:1.4;break-inside:avoid}
+th{font:400 6.6pt/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 3mm 2mm 0;border-bottom:1px solid var(--graphite)}
+td{padding:2mm 3mm 2mm 0;border-bottom:1px solid rgba(17,19,24,.12);vertical-align:top}
+th.right,td.right{text-align:right;font-variant-numeric:tabular-nums}
+th:last-child,td:last-child{padding-right:0}

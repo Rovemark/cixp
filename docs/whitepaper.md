@@ -2,7 +2,7 @@
 
 **Collective Intelligence Exchange Protocol**
 Whitepaper técnico e manifesto · Edição de pesquisa 2 · CIXP 0.0.1 · Dezembro de 2026
-Idealização de Andre Ambrósio · Rovemark
+Criado pela Rovemark
 
 [PDF com o manifesto](CIXP-Whitepaper-PT.pdf) · [Manifesto](../MANIFESTO.md) · [Guia do laboratório](guia.md) · [Especificação](../spec/cache-lab.md)
 
