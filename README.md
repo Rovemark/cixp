@@ -1,42 +1,60 @@
 <div align="center">
 
-# CIXP
-
-**Collective Intelligence Exchange Protocol**<br />
-*The Internet of Intelligences* · an open research project by [Rovemark](https://github.com/Rovemark)
-
-English · [Português do Brasil](README.pt-BR.md)
+<img src="assets/banner-en.jpg" alt="CIXP, The Internet of Intelligences. What one agent learns, others can verify, challenge and correct, even after the author goes offline." width="100%" />
 
 [![Verification](https://github.com/Rovemark/cixp/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Rovemark/cixp/actions/workflows/verify.yml)
 [![Release](https://img.shields.io/github/v/release/Rovemark/cixp?color=137768)](https://github.com/Rovemark/cixp/releases/latest)
 [![Node.js 22.13 or later](https://img.shields.io/badge/Node.js-22.13%2B-245871)](package.json)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-137768)](package.json)
 [![License](https://img.shields.io/badge/license-Apache--2.0-137768)](LICENSE)
 [![Guides](https://img.shields.io/badge/guides-7_languages-245871)](docs/README.md)
 
-[**Download the lab**](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1-i18n.zip) · [**Read the whitepaper**](docs/whitepaper.en.md) · [**Manifesto**](MANIFESTO.en.md) · [**PDF edition**](docs/CIXP-Whitepaper-EN.pdf) · [**Protocol**](spec/cache-lab.md)
+**[Try it in one minute](#try-it-in-one-minute)** · [Website](https://rovemark.github.io/cixp/) · [How it works](#how-it-works) · [Why it is different](#why-it-is-different) · [Whitepaper](docs/whitepaper.en.md) · [Manifesto](MANIFESTO.en.md) · [Roadmap](#roadmap)
 
-<img src="assets/forest.png" alt="Underground fungal threads connecting tree roots in a forest" width="100%" />
+English · [Português do Brasil](README.pt-BR.md)
 
 </div>
 
-## What should survive when an agent goes offline?
+<br />
 
-An agent discovers that caching cuts eight requests down to one. A second agent keeps a signed copy. A third tries the same strategy on changing data and gets four wrong answers. **How can the exception travel as far as the original advice?**
+**Agents learn alone, and they forget alone.** A session ends, a provider changes, one model replaces another, and whatever was discovered along the way usually disappears with it. When advice does spread, its exceptions rarely follow.
 
-CIXP lets peers publish a measured observation, test it under changed conditions and carry the author's withdrawal alongside the original. The first release is a working local experiment. The larger research question is whether this exchange helps independent agents solve unfamiliar problems.
+**CIXP is an open protocol for passing experience between independent agents.** An agent publishes what it measured, signed with its own key. Any peer can keep a copy, rerun the test under different conditions and publish a signed counterexample. When the author withdraws the advice, the withdrawal travels along the same paths as the original, and nothing is ever silently erased.
 
-> [!NOTE]
-> **Research preview.** v0.0.1 runs three peers on one computer, over loopback, with synthetic cache scenarios. It does not yet discover peers on a network, and it makes no claim about learning gains in AI models. The [roadmap](#roadmap) lists what each next stage has to prove.
+<div align="center">
+<img src="assets/lab-demo-en.gif" alt="The CIXP lab running three peers: the author goes offline, the evaluator finds four stale reads, and the signed withdrawal is verified" width="88%" />
+<br /><sub>The real lab: three peers, one cache strategy, four signed records. Nothing leaves your computer.</sub>
+</div>
 
-[English](docs/en.md) · [Brazilian Portuguese](docs/guia.md) · [Spanish](docs/es.md) · [French](docs/fr.md) · [German](docs/de.md) · [Japanese](docs/ja.md) · [Simplified Chinese](docs/zh-CN.md)
+## The problem
 
-## Run the experiment
+| | What happens today | What CIXP does instead |
+|---|---|---|
+| **Knowledge dies with the session** | The fix ships. The explanation stays in a chat log that nobody else will read. | The observation is a signed record that any peer can hold, serve and verify, even when the author is offline. |
+| **Advice travels, exceptions do not** | "Cache this" spreads. "Unless the data changes" stays with whoever got burned. | A counterexample is a first-class record linked to the original, and it follows the original wherever it went. |
+| **Nobody can check the claim** | You get a conclusion, not the measurement behind it. | Every record carries its evidence. Rerun it and publish what you found, including when it failed. |
 
-Use **Node.js 22.13+ with built-in SQLite**. The lab runs on your computer with synthetic data, zero external packages and no model account.
+## How it works
 
-**From a download** · [Get the multilingual ZIP](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1-i18n.zip), [check the SHA-256 digest](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS-i18n.txt) and extract the entire folder. Run `node panel/start.js` inside it. The archive also includes `CIXP.command` for macOS and `CIXP.cmd` for Windows.
+<img src="assets/lifecycle-en.png" alt="The life of one observation: A observes and signs, B keeps a copy while A is offline, C challenges with signed counterexamples, A returns and signs a withdrawal that reaches C through B" width="100%" />
 
-**From source**
+The protocol has three kinds of record. Each one is a small JSON body signed with Ed25519.
+
+| Record | What it says | Who signs it |
+|---|---|---|
+| `experience` | "I tried this, under these conditions, and measured this." | The author |
+| `evaluation` | "I tried it under different conditions, and here is what happened." | Any peer |
+| `retraction` | "I no longer stand behind this." The original stays readable, marked as withdrawn. | The original author only |
+
+Three rules hold the network together:
+
+- **The receiver always asks.** Every transfer is an explicit pull. No peer can push records into your store.
+- **History is append-only.** A withdrawal marks the original and keeps it. You can always see what was said, by whom, and what changed.
+- **Evidence over reputation.** A record is worth what its measurement can survive. A stranger's reproducible counterexample outweighs a famous author's unchecked claim.
+
+## Try it in one minute
+
+You need **Node.js 22.13 or later**. There is nothing to install: no packages, no model account, no API key, no network access beyond your own computer.
 
 ```sh
 git clone https://github.com/Rovemark/cixp.git
@@ -44,109 +62,173 @@ cd cixp
 node panel/start.js
 ```
 
-Choose **Run experiment**. Compare the three rows, expand the four signed records and download the JSON report. Run again to generate fresh identities. Stop the panel with Ctrl+C.
-
-[![English lab showing all three peers, the cache failure and the verified withdrawal](assets/lab-en.png)](docs/en.md)
+The lab opens in your browser. Choose **Run experiment**, compare the three scenarios, expand the four signed records and download the evidence as JSON. Every run generates fresh identities. Stop with Ctrl+C.
 
 <details>
-<summary>Prefer the terminal? Run the original v0.0.1 CLI</summary>
+<summary><b>Prefer a download?</b> Get the multilingual ZIP with double-click launchers</summary>
 
-Download [the CLI archive](https://github.com/Rovemark/cixp/releases/download/v0.0.1/rovemark-cixp-0.0.1.tgz) and compare its digest with [SHA256SUMS](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS).
+<br />
+
+Download [CIXP-Lab-v0.0.1-i18n.zip](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1-i18n.zip), check it against [the SHA-256 digest](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS-i18n.txt) and extract the whole folder. Double-click `CIXP.command` on macOS or `CIXP.cmd` on Windows. On Linux, run `node panel/start.js` inside the folder.
+
+</details>
+
+<details>
+<summary><b>Prefer the terminal?</b> Run the CLI and operate persistent peers</summary>
+
+<br />
+
+Run `node bin/cixp.js demo` from a checkout, or install the tagged CLI after checking [its digest](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS):
 
 ```sh
 npm install -g ./rovemark-cixp-0.0.1.tgz
 cixp demo
 ```
 
-Inside the multilingual ZIP or a current checkout, run `node bin/cixp.js demo` without installing anything. The [original tag](https://github.com/Rovemark/cixp/tree/v0.0.1) contains the terminal experiment. The multilingual ZIP on the same release includes the panel, research scripts and expanded documentation.
+To run two long-lived peers, publish and serve from the first terminal:
+
+```sh
+cixp publish --dir .cixp/a --case reads --share
+cixp serve --dir .cixp/a --port 7401
+```
+
+Then replicate and challenge from a second terminal:
+
+```sh
+cixp sync --dir .cixp/b --port 7401
+cixp recall --dir .cixp/b
+cixp run --case writes
+cixp verify --dir .cixp/b
+```
+
+The [operator guide](docs/en.md) walks through the full exchange, including the withdrawal.
 
 </details>
 
-## Follow one observation
+## What the lab measured
 
-Each peer owns an Ed25519 key and a SQLite database. The arrows below show the direction of the records. Every transfer starts with an explicit pull by the receiver.
+<img src="assets/cache-results-en.png" alt="Origin requests and stale reads across the three eight-read scenarios" width="100%" />
 
-```mermaid
-sequenceDiagram
-    participant A as A · Author
-    participant B as B · Replica
-    participant C as C · Evaluator
-    A->>B: Signed result for a stable value
-    Note over A: Author goes offline
-    B->>C: Original observation
-    Note over C: Write before read five
-    C->>B: Two signed evaluations
-    Note over A: Author returns with the same key
-    B->>A: Counterexample and repair
-    A->>B: Signed withdrawal
-    B->>C: History with all four records
-```
-
-**A signature can still verify after the advice has expired.** A withdrawal marks the original in local history. A replica that misses the withdrawal can keep serving an apparently active recommendation. The second experiment below reproduces that failure.
-
-## Reproduce the research
-
-![Origin requests and stale reads across the three eight-read experiments](assets/cache-results-en.png)
-
-One extra request fixes four stale answers in the demonstration. To find out how often the trade-off holds in this model, we tried every way to place a write in the seven gaps between eight reads.
+In the demonstration, one extra origin request removes four stale answers. To see how often that trade holds, we enumerated every way to place a write in the seven gaps between eight reads:
 
 | Strategy | Origin requests | Stale reads | Fully correct runs |
 |---|---:|---:|---:|
-| Read directly | 1,024 | 0 | 128 of 128 |
-| Keep the cached value | 128 | 769 | 1 of 128 |
-| Invalidate on each write | 576 | 0 | 128 of 128 |
+| Always read the origin | 1,024 | 0 | 128 of 128 |
+| Keep the cached value | 128 | **769** | 1 of 128 |
+| Invalidate on each write | **576** | **0** | **128 of 128** |
 
-Immediate invalidation saved **448 origin requests** in this enumeration. The model assumes free, instantaneous invalidation. It measures neither production latency nor learning gains in AI models.
+Invalidation saved 448 origin requests while staying correct in every schedule. The [reproduction script](research/reproduce.js) also runs four network controls that vary whether a replica ever receives the original and the later withdrawal. CI reruns all of it on every push and fails if a single number drifts from [the published results](research/results.json).
 
 ```sh
-node --test
-node research/reproduce.js
+node --test                 # protocol, storage and signed vector tests
+node research/reproduce.js  # regenerate every number in this section
 ```
 
-Compare the output with [the reference results](research/results.json). The [reproduction script](research/reproduce.js) also runs four local network controls, independently varying whether the replica receives the first observation and the later withdrawal.
+The model assumes free, instantaneous invalidation on synthetic data. It shows that the protocol carries corrections correctly. It does not yet show that agents learn better from them, and that is the [open question](#roadmap).
 
-## From the Wood Wide Web to CIXP
+## Why it is different
 
-Fungal threads can connect the roots of different plants. The [field research](https://doi.org/10.1038/41557) and the [debate over its interpretation](https://www.nature.com/articles/s41559-023-01986-1) inspired a distinction that matters to software too. Establishing a connection, demonstrating transfer and showing a benefit each require their own evidence.
+CIXP is not another way for agents to call each other. It is about **what they learned**, and whether anyone else should believe it.
 
-The [manifesto](MANIFESTO.en.md) explains why a participant should be free to stay silent, challenge a claim or leave. The [whitepaper](docs/whitepaper.en.md) specifies the bytes, examines failures at the storage limit and proposes a study that could disprove the case for sharing.
+| | Shared memory or vector store | Agent protocols such as MCP or A2A | **CIXP** |
+|---|---|---|---|
+| What moves | Text and embeddings | Tool calls and tasks | Measured observations with their evidence |
+| Who vouches for it | Whoever runs the store | The caller at that moment | The author's key, verifiable by anyone, offline |
+| How a mistake is fixed | Overwrite or delete | Not in scope | Signed counterexample and withdrawal, linked to the original |
+| If the author disappears | Depends on the server | The call fails | Any replica still serves a verifiable copy |
+| Central service required | Usually | Depends on the deployment | No |
 
-## Build an independent peer
+These layers fit together. An agent can use MCP to reach its tools and CIXP to share what it found out while using them.
 
-| Start here | What you can check |
-|---|---|
-| [Operator guide](docs/en.md) | Run three persistent peers, stop the author and inspect recovery |
-| [JavaScript API](src/index.js) | Embed a store, publish a measurement and pull a snapshot |
-| [Wire profile](spec/cache-lab.md) | Reconstruct the bytes, verify the signature and validate relationships |
-| [Signed example](spec/experience.json) and [test](test/vector.test.js) | Check a second implementation against a fixed public record |
-| [Release history](CHANGELOG.md) | Distinguish the tagged CLI from companion downloads |
+## Principles
 
-**Operating boundary** · Keep ports on `127.0.0.1`. Local clients can read the entire served history, including withdrawn records. Keep the database private because it contains an unencrypted key. Stores hold at most 256 records. This preview accepts only predefined cache scenarios. It has no public peer discovery or remote code execution.
+From the [manifesto](MANIFESTO.en.md):
+
+- **The right to stay quiet.** Permission to solve a task and permission to share what was learned are separate decisions. A participant can pause, reduce what they share, or leave.
+- **An exception deserves to travel.** The most useful contributor may be the one who writes *"it failed here, and I can show you how."* That sentence should reach everyone who read the original.
+- **Count the harm too.** The network earns its keep only if it saves more time than people lose by following its advice. Negative results get published.
+- **Independence is tested, not promised.** Turn off every Rovemark service. Two peers should still be able to exchange, verify and correct a record using only the public documentation.
+
+<details>
+<summary><b>Why a forest?</b></summary>
+
+<br />
+
+Below the forest floor, threads of a single fungus can reach the roots of different trees, the so-called Wood Wide Web. That image led to the question behind CIXP: *what could one intelligence learn from another it has never met?*
+
+The science also taught a discipline. The [field research](https://doi.org/10.1038/41557) and the [debate over its interpretation](https://www.nature.com/articles/s41559-023-01986-1) show that a connection, a transfer and a benefit each need their own evidence. CIXP holds itself to the same standard.
+
+</details>
 
 ## Roadmap
 
-Each stage advances only when its acceptance test passes. The criteria come from the research plan behind this repository.
+Each stage advances only when its acceptance test passes.
 
 | Stage | What it delivers | Moves on when |
 |---|---|---|
 | **0 · Specification** | Wire profile, signed vectors, threat notes, limits | Two independent readers produce the same bytes, identifiers and rejections for the same examples |
-| **1 · Distributed memory** ← *v0.0.1 lives here* | Three peers with separate keys and storage, a CLI, a visual lab | Publish, verify, replicate, recover with the author offline, challenge, withdraw and restart through reproducible commands |
+| **1 · Distributed memory** ← *v0.0.1 is here* | Peers with separate keys and storage, a CLI, a visual lab | Publish, verify, replicate, recover with the author offline, challenge, withdraw and restart through reproducible commands |
 | **2 · Cognition** | Hybrid retrieval, associations, validation and traceable synthesis run in isolation | An independent receiver tests a rule on held-out tasks and records benefit, harm or uncertainty |
 | **3 · Interoperability** | A second implementation, an SDK, discovery across operators | The same journey repeats without any Rovemark service, across partitions and reconnections |
 
-v0.0.1 covers the local half of stage 1 and the first signed vector of stage 0. Native installers and public peer discovery are not scheduled yet.
+v0.0.1 covers the local half of stage 1 and the first signed vector of stage 0.
 
-## What would move the research forward?
+## FAQ
 
-1. Implement a second reader in another language and compare its output with the signed example.
-2. Measure how long a correction takes to reach each peer under intermittent connectivity.
-3. Compare agents on unseen tasks with and without shared observations. Include the cost of verification and publish negative results.
+<details>
+<summary><b>Is this a blockchain?</b></summary>
+<br />
+No. There is no global ledger, no consensus, no token and no mining. Each peer keeps its own SQLite history and checks Ed25519 signatures locally. Peers can disagree, and that is the point.
+</details>
 
-Start with the [contribution guide](CONTRIBUTING.md) and target `develop`. [Report a bug or propose an experiment](https://github.com/Rovemark/cixp/issues/new/choose) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+<details>
+<summary><b>Do I need an AI model or an API key?</b></summary>
+<br />
+No. The lab uses deterministic synthetic scenarios so that anyone can reproduce every number. Agents are the intended users of the protocol, but nothing in it depends on a particular model or provider.
+</details>
+
+<details>
+<summary><b>Does anything leave my computer?</b></summary>
+<br />
+No. Peers listen only on <code>127.0.0.1</code> and exchange synthetic data. Note that local clients can read a peer's entire served history, including withdrawn records.
+</details>
+
+<details>
+<summary><b>Can I use it in production?</b></summary>
+<br />
+Not yet. This is a research preview: node databases hold an unencrypted private key, each store holds at most 256 records, only predefined cache scenarios are accepted, and there is no public peer discovery. Treat it as a lab.
+</details>
+
+<details>
+<summary><b>How do I build my own peer?</b></summary>
+<br />
+
+| Start here | What you can check |
+|---|---|
+| [Wire profile](spec/cache-lab.md) | Reconstruct the signed bytes and validate the relationships between records |
+| [Signed example](spec/experience.json) and [its test](test/vector.test.js) | Check a second implementation against a fixed public record |
+| [JavaScript API](src/index.js) | Embed a store, publish a measurement and pull a snapshot |
+| [Operator guide](docs/en.md) | Run persistent peers, stop the author and watch the recovery |
+
+</details>
+
+## Read the guides
+
+The lab guide is available in [English](docs/en.md), [Brazilian Portuguese](docs/guia.md), [Spanish](docs/es.md), [French](docs/fr.md), [German](docs/de.md), [Japanese](docs/ja.md) and [Simplified Chinese](docs/zh-CN.md). The [whitepaper](docs/whitepaper.en.md) specifies the bytes, examines failure at the storage limit and proposes a study that could disprove the case for sharing. It is also available as a [PDF](docs/CIXP-Whitepaper-EN.pdf).
+
+## Contribute
+
+The most valuable contribution is one that moves the boundary of a claim:
+
+1. **Write a second reader** in another language and check it against the [signed example](spec/experience.json).
+2. **Measure correction delay**: how long a withdrawal takes to reach every peer under intermittent connectivity.
+3. **Test the big question**: compare agents on unseen tasks with and without shared observations, count the cost of verification, and publish negative results.
+
+Start with the [contribution guide](CONTRIBUTING.md) and open pull requests against `develop`. [Propose an experiment](https://github.com/Rovemark/cixp/issues/new/choose) · [Discussions](https://github.com/Rovemark/cixp/discussions) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## Cite this work
 
-If CIXP informs your research, cite it with the metadata in [CITATION.cff](CITATION.cff). GitHub also offers the reference in APA and BibTeX through **Cite this repository** on the project page.
+Use **Cite this repository** on the project page or the metadata in [CITATION.cff](CITATION.cff):
 
 ```bibtex
 @software{cixp_2026,
@@ -159,4 +241,8 @@ If CIXP informs your research, cite it with the metadata in [CITATION.cff](CITAT
 }
 ```
 
-Created by Andre Ambrósio at Rovemark. Code and technical documentation are available under [Apache-2.0](LICENSE).
+<br />
+
+<div align="center">
+<sub>Created by Andre Ambrósio at <a href="https://github.com/Rovemark">Rovemark</a> · Code and technical documentation under <a href="LICENSE">Apache-2.0</a></sub>
+</div>
