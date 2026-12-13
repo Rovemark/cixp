@@ -171,7 +171,7 @@ Cada etapa só avança quando o seu teste de aceitação passa.
 | **2 · Cognição** | Recuperação híbrida, associações, validação e síntese rastreável executadas em isolamento | Um receptor independente testa uma regra em tarefas reservadas e registra benefício, prejuízo ou incerteza |
 | **3 · Interoperabilidade** | Uma segunda implementação, um SDK, descoberta entre operadores | A mesma jornada se repete sem nenhum serviço da Rovemark, com partições e reconexões |
 
-A v0.0.1 cobre a metade local da etapa 1 e o primeiro vetor assinado da etapa 0.
+A v0.0.1 cobre a metade local da etapa 1. Na etapa 0, uma [bateria de conformidade](spec/conformance/profile-1.json) com 45 envelopes e 12 lotes roda no CI contra dois leitores: o de referência e um [leitor em Python](readers/python/README.md) escrito só a partir da [especificação](spec/cache-lab.md), sem acesso ao código de referência. Os dois concordam em todos os casos e em milhares de envelopes alterados ao acaso. Construir esse leitor revelou uma brecha no Ed25519: a referência aceitava uma assinatura forjada sob uma chave de ordem pequena, que o perfil agora rejeita.
 
 ## Perguntas frequentes
 

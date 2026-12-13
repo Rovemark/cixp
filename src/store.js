@@ -7,7 +7,7 @@ import { issue, verifyUnit, checkId } from './unit.js';
 
 export const capacity = 256;
 
-function validateGraph(units) {
+export function validateGraph(units) {
   const index = new Map(units.map(unit => [unit.id, unit.body]));
   if (index.size > capacity) throw Error('Local unit quota exceeded');
   for (const { body } of units) {

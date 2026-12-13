@@ -23,6 +23,15 @@ jobs:
           package-manager-cache: false
       - run: node --test
       - run: node scripts/check-docs.js
+      - name: Conformance suite matches the reference implementation
+        run: node scripts/conformance-vectors.js --check
+      - name: Independent Python reader passes the conformance suite
+        run: |
+          python3 --version
+          python3 readers/python/cixp_reader.py conformance spec/conformance/profile-1.json
+          python3 readers/python/cixp_reader.py verify spec/experience.json
+      - name: Both readers agree on mutated envelopes
+        run: node scripts/differential.js 600 7
       - name: Reproduce published results
         run: |
           node research/reproduce.js > "$RUNNER_TEMP/results.json"

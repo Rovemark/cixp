@@ -171,7 +171,7 @@ Each stage advances only when its acceptance test passes.
 | **2 · Cognition** | Hybrid retrieval, associations, validation and traceable synthesis run in isolation | An independent receiver tests a rule on held-out tasks and records benefit, harm or uncertainty |
 | **3 · Interoperability** | A second implementation, an SDK, discovery across operators | The same journey repeats without any Rovemark service, across partitions and reconnections |
 
-v0.0.1 covers the local half of stage 1 and the first signed vector of stage 0.
+v0.0.1 covers the local half of stage 1. For stage 0, a [conformance suite](spec/conformance/profile-1.json) of 45 envelopes and 12 batches now runs in CI against two readers: the reference and a [Python reader](readers/python/README.md) written from the [specification](spec/cache-lab.md) alone, without access to the reference code. They agree on every case and on thousands of randomly mutated envelopes. Building that reader exposed an Ed25519 gap: the reference accepted a forged signature under a small-order key, which the profile now rejects.
 
 ## FAQ
 

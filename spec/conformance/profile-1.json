@@ -1,0 +1,1098 @@
+{
+  "profile": "cixp/cache-lab/1",
+  "description": "Conformance cases for cixp/cache-lab/1. A reader passes when it accepts exactly the cases marked valid, reproduces id and signedBytes for each of them and reaches the same batch outcomes.",
+  "keys": {
+    "alice": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+    "bob": "u-QZCcFGHtKnzozTUeC1JXs3yLPcCvSSSCJUqnAczRQ"
+  },
+  "units": [
+    {
+      "name": "alice-reads",
+      "rule": "Experience for the reads scenario.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ"
+      },
+      "valid": true,
+      "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a22657870657269656e6365222c22617574686f72223a224d4936724c477a6147382d59564735497461464272687675424d73465f6755737072474c45724335324e63222c22746172676574223a6e756c6c2c227363656e6172696f223a227265616473222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "alice-writes",
+      "rule": "Experience for the writes scenario.",
+      "envelope": {
+        "id": "e0700934855986730bdec54c6370b871b0c9939ac912addd203316789956bf94",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "writes",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 4
+          }
+        },
+        "signature": "7UEvLQSUCEajJniGtlZNcMLVQf83GdJ7H9QfgoCO4L12EsD8FfOUoPM5KDIHUbPTcVAyKxh04la9Uq3O_cEFAg"
+      },
+      "valid": true,
+      "id": "e0700934855986730bdec54c6370b871b0c9939ac912addd203316789956bf94",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a22657870657269656e6365222c22617574686f72223a224d4936724c477a6147382d59564735497461464272687675424d73465f6755737072474c45724335324e63222c22746172676574223a6e756c6c2c227363656e6172696f223a22777269746573222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a347d7d"
+    },
+    {
+      "name": "alice-invalidated",
+      "rule": "Experience for the invalidated scenario.",
+      "envelope": {
+        "id": "de98ba7e14e7b0793d28f1a204cc711bafe428d3143857565f12eb33d129c135",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "invalidated",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 2,
+            "staleReads": 0
+          }
+        },
+        "signature": "Um04fpslFKlBmacWnDrKS7ctchJvyiGPljHx-cZVyoAViFvB6SsLlXLZKDo7GwV7rrVPRstnrZxD0G2OJ22iDw"
+      },
+      "valid": true,
+      "id": "de98ba7e14e7b0793d28f1a204cc711bafe428d3143857565f12eb33d129c135",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a22657870657269656e6365222c22617574686f72223a224d4936724c477a6147382d59564735497461464272687675424d73465f6755737072474c45724335324e63222c22746172676574223a6e756c6c2c227363656e6172696f223a22696e76616c696461746564222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a322c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "bob-reads",
+      "rule": "The same scenario from another key yields another ID.",
+      "envelope": {
+        "id": "2c1a6d91621b7feb16aeec9ce25cbd36d1328ef47450c1d7165555f04964af4c",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "u-QZCcFGHtKnzozTUeC1JXs3yLPcCvSSSCJUqnAczRQ",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "jivvA8ua1Qim3AQqp8PA4pag_DlcbY4f41EBboDoU6IAa7VjfWJf761_dsttEK4cfUAv-e7CrJsq_3w7DAK7AA"
+      },
+      "valid": true,
+      "id": "2c1a6d91621b7feb16aeec9ce25cbd36d1328ef47450c1d7165555f04964af4c",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a22657870657269656e6365222c22617574686f72223a22752d515a4363464748744b6e7a6f7a54556543314a587333794c50634376535353434a55716e41637a5251222c22746172676574223a6e756c6c2c227363656e6172696f223a227265616473222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "bob-evaluates-alice-reads",
+      "rule": "Evaluation of another author's experience.",
+      "envelope": {
+        "id": "995bbb50bb88ca81a7a5a94d22fe1bbbefa923ec12e18d5a1bfb729a43c1c840",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "evaluation",
+          "author": "u-QZCcFGHtKnzozTUeC1JXs3yLPcCvSSSCJUqnAczRQ",
+          "target": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+          "scenario": "writes",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 4
+          }
+        },
+        "signature": "KgvhEppU8kW4XZGj_vav3nvwYa0B-H8uMZla7CB6K3OG5xdKtH7p95nMycwq9rYYC820MjpUUYogXHSywy-nDw"
+      },
+      "valid": true,
+      "id": "995bbb50bb88ca81a7a5a94d22fe1bbbefa923ec12e18d5a1bfb729a43c1c840",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a226576616c756174696f6e222c22617574686f72223a22752d515a4363464748744b6e7a6f7a54556543314a587333794c50634376535353434a55716e41637a5251222c22746172676574223a2266616562323164653965363237623239346361343861306566343763656664383365613965333730393464396635636137333234623433646336363266373332222c227363656e6172696f223a22777269746573222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a347d7d"
+    },
+    {
+      "name": "alice-evaluates-own-reads",
+      "rule": "An author may evaluate their own experience.",
+      "envelope": {
+        "id": "481bff6196be7537594d4c324cbdc79025bae932c9c8765fd243fa3ac19972aa",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "evaluation",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+          "scenario": "invalidated",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 2,
+            "staleReads": 0
+          }
+        },
+        "signature": "BCzHENoJCOqYR-7ZApDlxCbPwq-TT7_VXWcb2D6qiI8tg1_6MU8BumiHcnSrazlgp1Fbrw6k7XeULHeiITNeAg"
+      },
+      "valid": true,
+      "id": "481bff6196be7537594d4c324cbdc79025bae932c9c8765fd243fa3ac19972aa",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a226576616c756174696f6e222c22617574686f72223a224d4936724c477a6147382d59564735497461464272687675424d73465f6755737072474c45724335324e63222c22746172676574223a2266616562323164653965363237623239346361343861306566343763656664383365613965333730393464396635636137333234623433646336363266373332222c227363656e6172696f223a22696e76616c696461746564222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a322c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "alice-retracts-reads",
+      "rule": "Retraction of the author's own experience.",
+      "envelope": {
+        "id": "3d283b9462c3315651ac53f9bd1de869ec2ca7fa161b8a742569be8a759ffe3d",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "retraction",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+          "scenario": null,
+          "evidence": null
+        },
+        "signature": "NlCv6ZRic19NdwJgxA4AfUkSG7r7rcW59J74uoYRsRF--d-5Ghyy97sRI9gNcsBAp5PPabYTpcfbEnAF8ahJDw"
+      },
+      "valid": true,
+      "id": "3d283b9462c3315651ac53f9bd1de869ec2ca7fa161b8a742569be8a759ffe3d",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a2272657472616374696f6e222c22617574686f72223a224d4936724c477a6147382d59564735497461464272687675424d73465f6755737072474c45724335324e63222c22746172676574223a2266616562323164653965363237623239346361343861306566343763656664383365613965333730393464396635636137333234623433646336363266373332222c227363656e6172696f223a6e756c6c2c2265766964656e6365223a6e756c6c7d"
+    },
+    {
+      "name": "bob-retracts-evaluation",
+      "rule": "Retraction of the author's own evaluation.",
+      "envelope": {
+        "id": "ea97641577cf937286f05056f4d443e01055f96bfe2c36cfbd917419453af006",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "retraction",
+          "author": "u-QZCcFGHtKnzozTUeC1JXs3yLPcCvSSSCJUqnAczRQ",
+          "target": "995bbb50bb88ca81a7a5a94d22fe1bbbefa923ec12e18d5a1bfb729a43c1c840",
+          "scenario": null,
+          "evidence": null
+        },
+        "signature": "VIlBxOyhx0aqURg01APV3b30wwzcKcnlwnOoVR1plBIHiVUaTKwr3twzwE5ebyWBGA7Y56qZ5qJTbRtD_-kuDA"
+      },
+      "valid": true,
+      "id": "ea97641577cf937286f05056f4d443e01055f96bfe2c36cfbd917419453af006",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a2272657472616374696f6e222c22617574686f72223a22752d515a4363464748744b6e7a6f7a54556543314a587333794c50634376535353434a55716e41637a5251222c22746172676574223a2239393562626235306262383863613831613761356139346432326665316262626566613932336563313265313864356131626662373239613433633163383430222c227363656e6172696f223a6e756c6c2c2265766964656e6365223a6e756c6c7d"
+    },
+    {
+      "name": "bob-evaluates-evaluation",
+      "rule": "Well formed alone. A batch rejects it because the target is an evaluation.",
+      "envelope": {
+        "id": "79bdf4165c6b8f3e87aedf361e52a623ed8db47dcfe9b06ae3d5848eee8e8acc",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "evaluation",
+          "author": "u-QZCcFGHtKnzozTUeC1JXs3yLPcCvSSSCJUqnAczRQ",
+          "target": "995bbb50bb88ca81a7a5a94d22fe1bbbefa923ec12e18d5a1bfb729a43c1c840",
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "cendeLQNqA7vd0AF-W10i2c6O-LxLd4nLqU4F0OrJwt2D5zbZBQhMhhvqz4yC3v2WNHeRIdF_DKqMs0psQRJCw"
+      },
+      "valid": true,
+      "id": "79bdf4165c6b8f3e87aedf361e52a623ed8db47dcfe9b06ae3d5848eee8e8acc",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a226576616c756174696f6e222c22617574686f72223a22752d515a4363464748744b6e7a6f7a54556543314a587333794c50634376535353434a55716e41637a5251222c22746172676574223a2239393562626235306262383863613831613761356139346432326665316262626566613932336563313265313864356131626662373239613433633163383430222c227363656e6172696f223a227265616473222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "bob-retracts-alice-reads",
+      "rule": "Well formed alone. A batch rejects it because the target has another author.",
+      "envelope": {
+        "id": "42e5796e811c88f68adacedd9f752d584d79e0b150311bc9d56e7f9087a09dcd",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "retraction",
+          "author": "u-QZCcFGHtKnzozTUeC1JXs3yLPcCvSSSCJUqnAczRQ",
+          "target": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+          "scenario": null,
+          "evidence": null
+        },
+        "signature": "0DzLz83DDBGHnPJCQwZKq9Kz7H3Am30q-OWMRh4q-crWZewUZ_qsBvf-zUcoEvC0BABEysVFHPvesnEZw76bAQ"
+      },
+      "valid": true,
+      "id": "42e5796e811c88f68adacedd9f752d584d79e0b150311bc9d56e7f9087a09dcd",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a2272657472616374696f6e222c22617574686f72223a22752d515a4363464748744b6e7a6f7a54556543314a587333794c50634376535353434a55716e41637a5251222c22746172676574223a2266616562323164653965363237623239346361343861306566343763656664383365613965333730393464396635636137333234623433646336363266373332222c227363656e6172696f223a6e756c6c2c2265766964656e6365223a6e756c6c7d"
+    },
+    {
+      "name": "bob-evaluates-retraction",
+      "rule": "Well formed alone. A batch rejects it because the target is a retraction.",
+      "envelope": {
+        "id": "6cc352a724586ba777a2ca9617d2964cdd4ed7dab19aafbdb2084f5d1e48cb39",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "evaluation",
+          "author": "u-QZCcFGHtKnzozTUeC1JXs3yLPcCvSSSCJUqnAczRQ",
+          "target": "3d283b9462c3315651ac53f9bd1de869ec2ca7fa161b8a742569be8a759ffe3d",
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "bcOd6utIvXYS4YahgH9AlF_YH49IJSU5rbs1HPJ5clSaOwa04q8FRyH-zia8ePYckF2MFAuYvZITx1KFR2OcDg"
+      },
+      "valid": true,
+      "id": "6cc352a724586ba777a2ca9617d2964cdd4ed7dab19aafbdb2084f5d1e48cb39",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a226576616c756174696f6e222c22617574686f72223a22752d515a4363464748744b6e7a6f7a54556543314a587333794c50634376535353434a55716e41637a5251222c22746172676574223a2233643238336239343632633333313536353161633533663962643164653836396563326361376661313631623861373432353639626538613735396666653364222c227363656e6172696f223a227265616473222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "alice-retracts-retraction",
+      "rule": "Well formed alone. A batch rejects it because the target is a retraction.",
+      "envelope": {
+        "id": "0dc807ca19da5de13678a5d10977c7f2117637d686153a623e8ef27707d4cc1a",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "retraction",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": "3d283b9462c3315651ac53f9bd1de869ec2ca7fa161b8a742569be8a759ffe3d",
+          "scenario": null,
+          "evidence": null
+        },
+        "signature": "Qx-FeF_pQ45t0nzpYU_ypqDRF2xBV-twkDoaneXfRpLZoWhrQi0AMMBU31v6e--5jDT4Rc-zg71p_OjNVPLYAw"
+      },
+      "valid": true,
+      "id": "0dc807ca19da5de13678a5d10977c7f2117637d686153a623e8ef27707d4cc1a",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a2272657472616374696f6e222c22617574686f72223a224d4936724c477a6147382d59564735497461464272687675424d73465f6755737072474c45724335324e63222c22746172676574223a2233643238336239343632633333313536353161633533663962643164653836396563326361376661313631623861373432353639626538613735396666653364222c227363656e6172696f223a6e756c6c2c2265766964656e6365223a6e756c6c7d"
+    },
+    {
+      "name": "bob-evaluates-unknown",
+      "rule": "Well formed alone. A batch rejects it while the target is absent.",
+      "envelope": {
+        "id": "15cf7b2e67258b2b51dded25ed6cef227a3794a0c9b0b5e0258870e368bbc963",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "evaluation",
+          "author": "u-QZCcFGHtKnzozTUeC1JXs3yLPcCvSSSCJUqnAczRQ",
+          "target": "5e74c799177052e7b7dcd0bca811f86c985cf4d1e3808c17c15d17929583d50c",
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "cJS9fkNJwliebrR00iuk98sM72XnQF9xB76vvPwcX0QUJThfCzv8AfI6A9rOZ5pATOuzKnfZA5FdUbNC0lqSCA"
+      },
+      "valid": true,
+      "id": "15cf7b2e67258b2b51dded25ed6cef227a3794a0c9b0b5e0258870e368bbc963",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a226576616c756174696f6e222c22617574686f72223a22752d515a4363464748744b6e7a6f7a54556543314a587333794c50634376535353434a55716e41637a5251222c22746172676574223a2235653734633739393137373035326537623764636430626361383131663836633938356366346431653338303863313763313564313739323935383364353063222c227363656e6172696f223a227265616473222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "reference-vector",
+      "rule": "The published reference vector in spec/experience.json.",
+      "envelope": {
+        "id": "6e37c70ab6e9ebf3173763092d43fb15bdfe5cc7347ac958e30d8d1ea119f360",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "iiIWbcLgBmu7CMA2UYGJz-ACh1LfwSfBuTgMw245Ow8",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "vSPVWbqwgGPZe1z8ltp7NCo51xY2c3PUr2j18kaLvM_wnyzAoX-WhQOHeAs89DguGuQbC3jw8OppQSZTDucBBw"
+      },
+      "valid": true,
+      "id": "6e37c70ab6e9ebf3173763092d43fb15bdfe5cc7347ac958e30d8d1ea119f360",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a22657870657269656e6365222c22617574686f72223a226969495762634c67426d7537434d41325559474a7a2d414368314c66775366427554674d773234354f7738222c22746172676574223a6e756c6c2c227363656e6172696f223a227265616473222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "body-fields-reordered",
+      "rule": "The receiver rebuilds the canonical order, so member order in the received JSON does not matter.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "evidence": {
+            "staleReads": 0,
+            "originReads": 1,
+            "baselineReads": 8
+          },
+          "scenario": "reads",
+          "target": null,
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "kind": "experience",
+          "protocol": "cixp/cache-lab/1"
+        },
+        "signature": "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ"
+      },
+      "valid": true,
+      "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a22657870657269656e6365222c22617574686f72223a224d4936724c477a6147382d59564735497461464272687675424d73465f6755737072474c45724335324e63222c22746172676574223a6e756c6c2c227363656e6172696f223a227265616473222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "envelope-fields-reordered",
+      "rule": "Member order of the envelope does not matter.",
+      "envelope": {
+        "signature": "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732"
+      },
+      "valid": true,
+      "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a22657870657269656e6365222c22617574686f72223a224d4936724c477a6147382d59564735497461464272687675424d73465f6755737072474c45724335324e63222c22746172676574223a6e756c6c2c227363656e6172696f223a227265616473222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "evidence-number-with-fraction",
+      "rule": "Numbers compare by value after JSON parsing: 8.0 and 8e0 equal 8. The canonical bytes still use 8.",
+      "json": "{\"id\":\"faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732\",\"body\":{\"protocol\":\"cixp/cache-lab/1\",\"kind\":\"experience\",\"author\":\"MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc\",\"target\":null,\"scenario\":\"reads\",\"evidence\":{\"baselineReads\":8.0,\"originReads\":1e0,\"staleReads\":0}},\"signature\":\"EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ\"}",
+      "valid": true,
+      "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+      "signedBytes": "636978702f63616368652d6c61622f31007b2270726f746f636f6c223a22636978702f63616368652d6c61622f31222c226b696e64223a22657870657269656e6365222c22617574686f72223a224d4936724c477a6147382d59564735497461464272687675424d73465f6755737072474c45724335324e63222c22746172676574223a6e756c6c2c227363656e6172696f223a227265616473222c2265766964656e6365223a7b22626173656c696e655265616473223a382c226f726967696e5265616473223a312c227374616c655265616473223a307d7d"
+    },
+    {
+      "name": "envelope-extra-field",
+      "rule": "The envelope has exactly id, body and signature.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ",
+        "extra": true
+      },
+      "valid": false
+    },
+    {
+      "name": "envelope-missing-signature",
+      "rule": "The envelope has exactly id, body and signature.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "envelope-is-array",
+      "rule": "An envelope is a JSON object.",
+      "envelope": [
+        "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ"
+      ],
+      "valid": false
+    },
+    {
+      "name": "id-uppercase",
+      "rule": "The ID is 64 lowercase hexadecimal characters.",
+      "envelope": {
+        "id": "FAEB21DE9E627B294CA48A0EF47CEFD83EA9E37094D9F5CA7324B43DC662F732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ"
+      },
+      "valid": false
+    },
+    {
+      "name": "id-of-another-body",
+      "rule": "The ID is the SHA-256 of the signed bytes.",
+      "envelope": {
+        "id": "e0700934855986730bdec54c6370b871b0c9939ac912addd203316789956bf94",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ"
+      },
+      "valid": false
+    },
+    {
+      "name": "id-not-a-string",
+      "rule": "The ID is a string.",
+      "envelope": {
+        "id": 1,
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ"
+      },
+      "valid": false
+    },
+    {
+      "name": "body-extra-field",
+      "rule": "The body has exactly the six profile fields.",
+      "envelope": {
+        "id": "a5b44e47e4f311c03ca0c6d20a5a0d7ebedc86700f506b5bae737df196993495",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          },
+          "note": "hi"
+        },
+        "signature": "Q9LuspP7VCoQk4FCdGY-1cnVveHAHzjHw2AdX3GKz1RdrFk7tbtmqkRZ2toSWtkT3vTlHS8851SugCCII5x7Cw"
+      },
+      "valid": false
+    },
+    {
+      "name": "body-missing-target",
+      "rule": "A missing target is not null.",
+      "envelope": {
+        "id": "a7a514456a0f49c8776ecb25e58915de6ff7062214c4d8effcb6c26e091fadca",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "pFNSjInPjVnarAq-ynksRJf4JLQAAOj6Wa8rW2EQUqoZhWXtGJ8BKkg23VsQWMzlJzLqI_d773qkirJG3TXABg"
+      },
+      "valid": false
+    },
+    {
+      "name": "body-other-protocol",
+      "rule": "The protocol field is cixp/cache-lab/1.",
+      "envelope": {
+        "id": "2c37aa5a48e0193fd9a16f893cc90f5924153d0de759f1da085ad10e20eba0be",
+        "body": {
+          "protocol": "cixp/cache-lab/2",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "NDD1b00wIz6dmjY7Yb9Qsn_c8u3wo8bzl6Hhh3cIvQnJj6Z5etLHqhC1aPVwoAQxEYx6-dEfs_RRRuwry7NZBw"
+      },
+      "valid": false
+    },
+    {
+      "name": "kind-disagrees-with-target",
+      "rule": "An evaluation has a target. A body with target null is an experience.",
+      "envelope": {
+        "id": "a1ad5d35b51eb35008b83bd3f27d990e72d95009fe9e11b889ff731115b6fd45",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "evaluation",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "bTHzcOjiML-2xLMLoEQMv7pUfdKaCH0_PfhSMKwL6dNimw-lKFArLq1W91aJgnLcUu6hzkzqz7HtDBNTZgPFAw"
+      },
+      "valid": false
+    },
+    {
+      "name": "scenario-not-in-vocabulary",
+      "rule": "The scenario is reads, writes or invalidated, compared exactly.",
+      "envelope": {
+        "id": "fab33838874df1f8834bf3c42f19b3940aeb500beaf3ec319a4f5d7b6111b982",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "Reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "uENDRVD1K16gxVchBJPfZwK0aYxZ1ipybBvU_Sl49SuSNCOx9wS6osPCLaUUoCdFXuto65ubUGduLyGvvNlTDA"
+      },
+      "valid": false
+    },
+    {
+      "name": "evidence-not-recomputed",
+      "rule": "The receiver recomputes the evidence from the scenario.",
+      "envelope": {
+        "id": "11449c59edae4dd45773dc643a49c4e03f5d6a85f1c023ff86bab8ed1ddb3ce7",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 1
+          }
+        },
+        "signature": "AIpZeb4XbU8luhla1WTtxzBLa9W_UMt3UQjqc4Y_cUXTGYecptyEyeTTIjxBixszyI2BC1IhJ2seKgmtcZowCA"
+      },
+      "valid": false
+    },
+    {
+      "name": "evidence-boolean",
+      "rule": "Booleans are not numbers, even where a language treats true as 1.",
+      "envelope": {
+        "id": "e8a808f2839655696ea28074c93d058c7d78a6b79af284685a2fecfad81ee868",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": true,
+            "staleReads": 0
+          }
+        },
+        "signature": "nliQijGkyklddMKlmzLkawYCkX7lHtOq3_xEdsG-7ZCF7_wTzbb4s38UvwaIJ0Zv1SxoQH_pknFEFpQnaWQADg"
+      },
+      "valid": false
+    },
+    {
+      "name": "evidence-string",
+      "rule": "A string is not a number.",
+      "envelope": {
+        "id": "c3cd6f0dbc1680480dd1ee6dfe509f12341ae862fc451a9294c53618379a57d8",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": "1",
+            "staleReads": 0
+          }
+        },
+        "signature": "-TOB1TiunYu_twn-pm-fwcE8cnuUCnQRd4EV7a3D0b2KDKjReMQEdLO5UhI3an7r20g7LOIZ2VEVIjYR_U6BAw"
+      },
+      "valid": false
+    },
+    {
+      "name": "evidence-extra-field",
+      "rule": "The evidence has exactly three fields.",
+      "envelope": {
+        "id": "b3cda983dd13dcce036113af147ca57b3ff1c88c99713ba6da9db863d490ffea",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0,
+            "extra": 0
+          }
+        },
+        "signature": "MfveFbvqYsdurj2Z0bmYCg1j0sO1ETvnXDSLs6-firoJdC78G0Q-Kgq4IesEY04pOZ-HVBoEwu_t6UK9hzzvDw"
+      },
+      "valid": false
+    },
+    {
+      "name": "retraction-with-scenario",
+      "rule": "The kind follows from target and scenario: with both set, the body is an evaluation.",
+      "envelope": {
+        "id": "5a533a337e51be3f26b122e6ee3d207ef75082ea167552c6bdbfacd55192b29b",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "retraction",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "31k2GmIloxdjworRjsHuNOHOXJO-GENsn8dfvTkpHc3Tq1L6TydxcHfL0mfi2IcqZ8LfVBB8o7dljEchTT6FDQ"
+      },
+      "valid": false
+    },
+    {
+      "name": "retraction-with-evidence",
+      "rule": "A retraction has scenario null and evidence null.",
+      "envelope": {
+        "id": "53a031d063d2ea196f6eabcaa631e0c1130376929a429666e271609949c3d5fc",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "retraction",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+          "scenario": null,
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "9A-2s4RvX5dqbK2gRCXX8-M8aL0rq2PzOI1GcqTj6hoBPXDsHqiN7744rW0AfV30ZxALXGFMJTP2g4EGNXcIAQ"
+      },
+      "valid": false
+    },
+    {
+      "name": "target-uppercase",
+      "rule": "A target is a 64 character lowercase hexadecimal ID.",
+      "envelope": {
+        "id": "5d0a0b0dc2624593d68d22461cef79f6d1bfde1ebcb97d4d243fcd7e9e15c95a",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "evaluation",
+          "author": "u-QZCcFGHtKnzozTUeC1JXs3yLPcCvSSSCJUqnAczRQ",
+          "target": "FAEB21DE9E627B294CA48A0EF47CEFD83EA9E37094D9F5CA7324B43DC662F732",
+          "scenario": "writes",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 4
+          }
+        },
+        "signature": "kXcXuvFlp0Na9qwvzMkpy9HwdQzzRfHYbtYu2qFGautcPOwY7NYQEpcNcVVZ-l5a3QVwovAdX2Ir4oPTFmUHDA"
+      },
+      "valid": false
+    },
+    {
+      "name": "signature-by-another-key",
+      "rule": "The signature verifies under the author key.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "0RTGvgKC2rZJaH3eLQdf1DUF1EZaIqIOutMz1dM0KgvkZrMJeWh7KBYbzkh6uT0bsSoreV7BWZbAnwHXHCJaBg"
+      },
+      "valid": false
+    },
+    {
+      "name": "signature-altered",
+      "rule": "The signature verifies under the author key.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "AbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ"
+      },
+      "valid": false
+    },
+    {
+      "name": "signature-noncanonical-base64url",
+      "rule": "Unpadded base64url with zero trailing bits: 86 characters, the last one encoding 2 bits.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDR"
+      },
+      "valid": false
+    },
+    {
+      "name": "signature-standard-base64",
+      "rule": "Only the base64url alphabet without padding is accepted.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "EbMVlKuY+bbMllA6ZCQJdL+czuAMJ2iQHlb2O2aygQoXAlIStiA0MLDzconK3sDRxmvsWdZXNiVNEFcumYXnDQ=="
+      },
+      "valid": false
+    },
+    {
+      "name": "signature-scalar-not-reduced",
+      "rule": "RFC 8032 rejects a signature whose S is not below the group order L.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "EbMVlKuY-bbMllA6ZCQJdL-czuAMJ2iQHlb2O2aygQoE1kdv0INGiIaQaiyp2J_mxmvsWdZXNiVNEFcumYXnHQ"
+      },
+      "valid": false
+    },
+    {
+      "name": "author-not-a-point",
+      "rule": "The author is a valid Ed25519 public key encoding.",
+      "envelope": {
+        "id": "be666270b9bc98c4b896e60cef99e32ca17d911157fa759e809eeb7b546465c4",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "__________________________________________8",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "25kMdML98xLi5sufwNn2bCRaKlIEai1C1i0770BR8lEg4T5r13hfAUYbaIykS2I5HtRworgSHykmVRkBNjFoCg"
+      },
+      "valid": false
+    },
+    {
+      "name": "author-noncanonical-base64url",
+      "rule": "Unpadded base64url with zero trailing bits: 43 characters, the last one encoding 4 bits.",
+      "envelope": {
+        "id": "47219c15de52e42e94780814e0276299b309adb2b320d244502c844a7799f905",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nd",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "OF03BNUtLuu_HeQxQ1pxCDNYdj2bAv_wMDDWVKRwiPqGC3rk9icFn74RqLSn-6AkSeyvMDmc0QDcZYgsP6ftAw"
+      },
+      "valid": false
+    },
+    {
+      "name": "author-short",
+      "rule": "The author encodes exactly 32 bytes.",
+      "envelope": {
+        "id": "a6dcd39aa56b4ebb9ec4aac9666b64fae5752fa141b4f49f73ecc391020f8221",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52N",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "rM8Z_gCzgkZ0XKEPll34fsM9NZPvOSHroSsNT1NFnjlQnhH7QgpfAwqdWBkBLkCbwvYxRH-KciBCZBnZuAUOBQ"
+      },
+      "valid": false
+    },
+    {
+      "name": "author-small-order",
+      "rule": "A key of small order has no secret behind it: R = identity and S = 0 verify for any message.",
+      "envelope": {
+        "id": "fe65b5efd282ab8b03adce375ccf9275bb2dd7179a852cfb9a4f40eddce01dde",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      },
+      "valid": false
+    },
+    {
+      "name": "signature-needs-cofactor",
+      "rule": "Verification is cofactorless: the encoding of [S]B - [k]A must equal R byte for byte, so a small-order component in R fails.",
+      "envelope": {
+        "id": "faeb21de9e627b294ca48a0ef47cefd83ea9e37094d9f5ca7324b43dc662f732",
+        "body": {
+          "protocol": "cixp/cache-lab/1",
+          "kind": "experience",
+          "author": "MI6rLGzaG8-YVG5ItaFBrhvuBMsF_gUsprGLErC52Nc",
+          "target": null,
+          "scenario": "reads",
+          "evidence": {
+            "baselineReads": 8,
+            "originReads": 1,
+            "staleReads": 0
+          }
+        },
+        "signature": "HQDQXaW8UKmc_9xOs9W8tBy8kwmdaGi77G0ahzi1L1e8ne3D25-MyqrBTOHB6neT4oesVrfwAvhux9wBeE81DA"
+      },
+      "valid": false
+    }
+  ],
+  "batches": [
+    {
+      "name": "single-experience",
+      "rule": "An experience needs nothing else.",
+      "state": [],
+      "incoming": [
+        "alice-reads"
+      ],
+      "valid": true,
+      "withdrawn": []
+    },
+    {
+      "name": "evaluation-before-its-target",
+      "rule": "Order inside a batch does not matter.",
+      "state": [],
+      "incoming": [
+        "bob-evaluates-alice-reads",
+        "alice-reads"
+      ],
+      "valid": true,
+      "withdrawn": []
+    },
+    {
+      "name": "evaluation-target-in-state",
+      "rule": "Targets may already be in local state.",
+      "state": [
+        "alice-reads"
+      ],
+      "incoming": [
+        "bob-evaluates-alice-reads"
+      ],
+      "valid": true,
+      "withdrawn": []
+    },
+    {
+      "name": "evaluation-target-missing",
+      "rule": "A target must exist in the union.",
+      "state": [],
+      "incoming": [
+        "bob-evaluates-unknown"
+      ],
+      "valid": false
+    },
+    {
+      "name": "retraction-by-author",
+      "rule": "A retraction marks only its direct target.",
+      "state": [],
+      "incoming": [
+        "alice-reads",
+        "bob-evaluates-alice-reads",
+        "alice-retracts-reads"
+      ],
+      "valid": true,
+      "withdrawn": [
+        "alice-reads"
+      ]
+    },
+    {
+      "name": "retraction-of-evaluation",
+      "rule": "An author may withdraw their evaluation.",
+      "state": [
+        "alice-reads"
+      ],
+      "incoming": [
+        "bob-evaluates-alice-reads",
+        "bob-retracts-evaluation"
+      ],
+      "valid": true,
+      "withdrawn": [
+        "bob-evaluates-alice-reads"
+      ]
+    },
+    {
+      "name": "retraction-by-another-author",
+      "rule": "Only the author of the target can retract it.",
+      "state": [],
+      "incoming": [
+        "alice-reads",
+        "bob-retracts-alice-reads"
+      ],
+      "valid": false
+    },
+    {
+      "name": "evaluation-of-evaluation",
+      "rule": "An evaluation targets an experience.",
+      "state": [],
+      "incoming": [
+        "alice-reads",
+        "bob-evaluates-alice-reads",
+        "bob-evaluates-evaluation"
+      ],
+      "valid": false
+    },
+    {
+      "name": "evaluation-of-retraction",
+      "rule": "Nothing may target a retraction.",
+      "state": [],
+      "incoming": [
+        "alice-reads",
+        "alice-retracts-reads",
+        "bob-evaluates-retraction"
+      ],
+      "valid": false
+    },
+    {
+      "name": "retraction-of-retraction",
+      "rule": "Nothing may target a retraction.",
+      "state": [],
+      "incoming": [
+        "alice-reads",
+        "alice-retracts-reads",
+        "alice-retracts-retraction"
+      ],
+      "valid": false
+    },
+    {
+      "name": "duplicates-collapse",
+      "rule": "Repeated envelopes are one record.",
+      "state": [
+        "alice-reads"
+      ],
+      "incoming": [
+        "alice-reads",
+        "alice-reads"
+      ],
+      "valid": true,
+      "withdrawn": []
+    },
+    {
+      "name": "one-bad-envelope-rejects-all",
+      "rule": "An invalid envelope aborts the whole batch.",
+      "state": [],
+      "incoming": [
+        "alice-reads",
+        "signature-altered"
+      ],
+      "valid": false
+    }
+  ]
+}
