@@ -3,7 +3,9 @@
 # CIXP
 
 **Collective Intelligence Exchange Protocol**<br />
-An open research project by [Rovemark](https://github.com/Rovemark)
+*The Internet of Intelligences* · an open research project by [Rovemark](https://github.com/Rovemark)
+
+English · [Português do Brasil](README.pt-BR.md)
 
 [![Verification](https://github.com/Rovemark/cixp/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Rovemark/cixp/actions/workflows/verify.yml)
 [![Release](https://img.shields.io/github/v/release/Rovemark/cixp?color=137768)](https://github.com/Rovemark/cixp/releases/latest)
@@ -22,6 +24,9 @@ An open research project by [Rovemark](https://github.com/Rovemark)
 An agent discovers that caching cuts eight requests down to one. A second agent keeps a signed copy. A third tries the same strategy on changing data and gets four wrong answers. **How can the exception travel as far as the original advice?**
 
 CIXP lets peers publish a measured observation, test it under changed conditions and carry the author's withdrawal alongside the original. The first release is a working local experiment. The larger research question is whether this exchange helps independent agents solve unfamiliar problems.
+
+> [!NOTE]
+> **Research preview.** v0.0.1 runs three peers on one computer, over loopback, with synthetic cache scenarios. It does not yet discover peers on a network, and it makes no claim about learning gains in AI models. The [roadmap](#roadmap) lists what each next stage has to prove.
 
 [English](docs/en.md) · [Brazilian Portuguese](docs/guia.md) · [Spanish](docs/es.md) · [French](docs/fr.md) · [German](docs/de.md) · [Japanese](docs/ja.md) · [Simplified Chinese](docs/zh-CN.md)
 
@@ -118,6 +123,19 @@ The [manifesto](MANIFESTO.en.md) explains why a participant should be free to st
 
 **Operating boundary** · Keep ports on `127.0.0.1`. Local clients can read the entire served history, including withdrawn records. Keep the database private because it contains an unencrypted key. Stores hold at most 256 records. This preview accepts only predefined cache scenarios. It has no public peer discovery or remote code execution.
 
+## Roadmap
+
+Each stage advances only when its acceptance test passes. The criteria come from the research plan behind this repository.
+
+| Stage | What it delivers | Moves on when |
+|---|---|---|
+| **0 · Specification** | Wire profile, signed vectors, threat notes, limits | Two independent readers produce the same bytes, identifiers and rejections for the same examples |
+| **1 · Distributed memory** ← *v0.0.1 lives here* | Three peers with separate keys and storage, a CLI, a visual lab | Publish, verify, replicate, recover with the author offline, challenge, withdraw and restart through reproducible commands |
+| **2 · Cognition** | Hybrid retrieval, associations, validation and traceable synthesis run in isolation | An independent receiver tests a rule on held-out tasks and records benefit, harm or uncertainty |
+| **3 · Interoperability** | A second implementation, an SDK, discovery across operators | The same journey repeats without any Rovemark service, across partitions and reconnections |
+
+v0.0.1 covers the local half of stage 1 and the first signed vector of stage 0. Native installers and public peer discovery are not scheduled yet.
+
 ## What would move the research forward?
 
 1. Implement a second reader in another language and compare its output with the signed example.
@@ -125,5 +143,20 @@ The [manifesto](MANIFESTO.en.md) explains why a participant should be free to st
 3. Compare agents on unseen tasks with and without shared observations. Include the cost of verification and publish negative results.
 
 Start with the [contribution guide](CONTRIBUTING.md) and target `develop`. [Report a bug or propose an experiment](https://github.com/Rovemark/cixp/issues/new/choose) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Cite this work
+
+If CIXP informs your research, cite it with the metadata in [CITATION.cff](CITATION.cff). GitHub also offers the reference in APA and BibTeX through **Cite this repository** on the project page.
+
+```bibtex
+@software{cixp_2026,
+  author  = {Ambrósio, Andre},
+  title   = {{CIXP: Collective Intelligence Exchange Protocol}},
+  version = {0.0.1},
+  year    = {2026},
+  url     = {https://github.com/Rovemark/cixp},
+  license = {Apache-2.0}
+}
+```
 
 Created by Andre Ambrósio at Rovemark. Code and technical documentation are available under [Apache-2.0](LICENSE).

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: If CIXP informs your research, please cite it with the metadata below.
+title: "CIXP: Collective Intelligence Exchange Protocol"
+abstract: >-
+  A local peer-to-peer research toolkit in which independent agents publish signed,
+  measured observations, test them under changed conditions and carry the author's
+  withdrawal alongside the original record.
+type: software
+authors:
+  - family-names: Ambrósio
+    given-names: Andre
+    affiliation: Rovemark
+repository-code: https://github.com/Rovemark/cixp
+url: https://github.com/Rovemark/cixp
+license: Apache-2.0
+version: 0.0.1
+date-released: 2026-12-13
+keywords:
+  - collective intelligence
+  - multi-agent systems
+  - peer-to-peer
+  - reproducible research
+  - Ed25519
+  - local-first

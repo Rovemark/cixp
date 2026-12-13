@@ -1,0 +1,38 @@
+name: Research question
+description: Propose an experiment, report a counterexample or a failed reproduction
+labels: [research]
+body:
+  - type: markdown
+    attributes:
+      value: A useful proposal names the claim, what could also explain it and the observation that would change your mind.
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim and scope
+      description: What exactly do you expect to hold, and where does it stop applying?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Competing explanations
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Controlled variable and comparison
+      description: What do you vary, what stays fixed and what is the baseline?
+    validations:
+      required: true
+  - type: textarea
+    id: falsifier
+    attributes:
+      label: Observation that would change your conclusion
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and limitations
+      description: Synthetic inputs, a fixed budget, a stopping rule and a way to verify the result.
