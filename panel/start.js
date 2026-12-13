@@ -10,6 +10,7 @@ const session = '/' + randomBytes(24).toString('hex') + '/';
 const assets = new Map([
   [session, ['text/html; charset=utf-8', 'index.html']],
   [session + 'lab.css', ['text/css', 'lab.css']],
+  [session + 'messages.js', ['text/javascript', 'messages.js']],
   [session + 'lab.js', ['text/javascript', 'lab.js']],
   [session + 'forest', ['image/png', '../assets/forest.png']]
 ]);
@@ -50,10 +51,10 @@ const server = createServer(async (req, res) => {
 server.listen(0, '127.0.0.1', () => {
   const url = 'http://127.0.0.1:' + server.address().port + session;
   console.log(url);
-  console.log('Ctrl+C encerra o painel local.');
+  console.log('Press Ctrl+C to stop the local lab.');
   if (process.argv.includes('--no-open')) return;
   const command = { darwin: 'open', win32: 'explorer.exe', linux: 'xdg-open' }[process.platform];
   if (command) spawn(command, [url], { stdio: 'ignore' }).on('error', () => {
-    console.log('Abra o endereço acima no navegador.');
+    console.log('Open the URL above in your browser.');
   });
 });

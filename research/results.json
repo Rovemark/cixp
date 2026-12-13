@@ -1,0 +1,50 @@
+{
+  "traces": 128,
+  "readsPerTrace": 8,
+  "policies": [
+    {
+      "policy": "direct",
+      "originReads": 1024,
+      "staleReads": 0,
+      "correctTraces": 128
+    },
+    {
+      "policy": "retain",
+      "originReads": 128,
+      "staleReads": 769,
+      "correctTraces": 1
+    },
+    {
+      "policy": "invalidate",
+      "originReads": 576,
+      "staleReads": 0,
+      "correctTraces": 128
+    }
+  ],
+  "controls": [
+    {
+      "replicate": false,
+      "forwardRetraction": false,
+      "availableBefore": false,
+      "finalView": "absent"
+    },
+    {
+      "replicate": false,
+      "forwardRetraction": true,
+      "availableBefore": false,
+      "finalView": "withdrawn"
+    },
+    {
+      "replicate": true,
+      "forwardRetraction": false,
+      "availableBefore": true,
+      "finalView": "active"
+    },
+    {
+      "replicate": true,
+      "forwardRetraction": true,
+      "availableBefore": true,
+      "finalView": "withdrawn"
+    }
+  ]
+}

@@ -7,6 +7,9 @@ header strong { font-size:23px; color:white; letter-spacing:-1px; gap:11px }
 i { height:19px; width:19px; border:4px dotted #9be9df; border-radius:50% }
 small { font:600 12px ui-monospace,monospace; letter-spacing:1.6px; color:#9be9df }
 header small { margin-left:auto }
+select { font:inherit; font-size:14px; color:#e1f3fa; background:#131e2b; border:1px solid #395268; border-radius:7px; padding:6px }
+.cover h1 { max-width: 640px }
+article,.grid span { min-width:0; overflow-wrap:anywhere }
 .cover { padding:36px 42px; border-radius:15px; background:linear-gradient(90deg,#081624 1%,#081624e6 34%,#08162410 83%),url(forest) center/cover; border:1px solid #27394c }
 h1 { font-size:clamp(32px,4vw,50px); letter-spacing:-.055em; margin:10px 0; line-height:1.12 }
 p { color:#c2d2e4; margin:8px 0 20px }
@@ -42,6 +45,9 @@ footer { padding:23px 0 32px }
   output { margin:0 0 8px }
   article { padding:10px }
   header span { display:none }
+  header { gap:7px; flex-wrap:wrap }
+  header small { font-size:10px; letter-spacing:0 }
+  header strong { font-size:19px }
   strong.count { min-width:16px }
   details { padding:14px }
 }

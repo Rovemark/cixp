@@ -1,39 +1,47 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CIXP · Laboratório local</title>
+  <title>CIXP · Local lab</title>
   <link rel="stylesheet" href="lab.css">
   <script type="module" src="lab.js"></script>
 </head>
 <body>
-<header><strong><i></i>CIXP</strong><span>Rovemark</span><small>LOCAL &nbsp; / &nbsp; v0.0.1</small></header>
+<header><strong><i></i>CIXP</strong><span>Rovemark</span><small>LOCAL &nbsp; / &nbsp; v0.0.1</small><select id="language" aria-label="Language">
+  <option value="en">English</option>
+  <option value="pt-BR">Português</option>
+  <option value="es">Español</option>
+  <option value="fr">Français</option>
+  <option value="de">Deutsch</option>
+  <option value="ja">日本語</option>
+  <option value="zh-CN">简体中文</option>
+</select></header>
 <main>
   <section class="cover">
-    <small>LABORATÓRIO DE CACHE</small>
-    <h1>O que a rede aprende?</h1>
-    <p>Três nós testam uma estratégia de cache. Descubra o que acontece quando o autor fica offline e o dado original muda.</p>
-    <button id="run">Executar experimento</button>
+    <small data-copy="lab">CACHE LAB</small>
+    <h1 data-copy="heading">What can the network learn?</h1>
+    <p data-copy="intro">Three peers test a cache strategy. See what happens when the author goes offline and the original value changes.</p>
+    <button id="run" data-copy="run">Run experiment</button>
   </section>
-  <div class="status"><h2>Rede local</h2><output id="status" role="status">Aguardando execução</output></div>
+  <div class="status"><h2 data-copy="local">Local network</h2><output id="status" role="status" data-copy="idle">Ready to run</output></div>
   <div class="nodes">
-    <article><b>A</b><div><h3>Autor</h3><span>Publica a experiência</span></div></article>
-    <article><b>B</b><div><h3>Réplica</h3><span>Preserva a evidência</span></div></article>
-    <article><b>C</b><div><h3>Avaliador</h3><span>Testa duas variações</span></div></article>
+    <article><b>A</b><div><h3 data-copy="author">Author</h3><span data-copy="authorHelp">Publishes an observation</span></div></article>
+    <article><b>B</b><div><h3 data-copy="replica">Replica</h3><span data-copy="replicaHelp">Preserves the evidence</span></div></article>
+    <article><b>C</b><div><h3 data-copy="evaluator">Evaluator</h3><span data-copy="evaluatorHelp">Tests two variations</span></div></article>
   </div>
   <section id="results" hidden>
-    <h2>Oito leituras por cenário</h2>
-    <div class="grid labels"><span>Cenário</span><span>Consultas à origem</span><span>Leituras desatualizadas</span></div>
+    <h2 data-copy="cases">Eight reads per scenario</h2>
+    <div class="grid labels"><span data-copy="scenario">Scenario</span><span data-copy="requests">Origin requests</span><span data-copy="stale">Stale reads</span></div>
     <div id="cases"></div>
     <p id="finding"></p>
-    <details><summary>Inspecionar os registros assinados</summary>
-      <p>O autor retirou a recomendação original após receber as avaliações. A assinatura e as evidências continuam verificáveis.</p>
-      <button id="export">Baixar evidências em JSON</button>
+    <details><summary data-copy="inspect">Inspect signed records</summary>
+      <p data-copy="withdrawn">The author withdrew the recommendation after receiving the evaluations. The original signature and evidence can still be verified.</p>
+      <button id="export" data-copy="download">Download evidence as JSON</button>
       <pre></pre>
     </details>
   </section>
-  <footer>Dados sintéticos · Processos temporários no seu computador · Ctrl+C no terminal encerra o painel</footer>
+  <footer data-copy="footer">Synthetic data · Temporary processes on this computer · Press Ctrl+C in the terminal to stop the lab</footer>
 </main>
 </body>
 </html>

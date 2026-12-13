@@ -1,7 +1,31 @@
+import { messages } from './messages.js';
+
 const select = selector => document.querySelector(selector);
 const run = select('#run');
-const names = { reads: 'Somente leitura', writes: 'Escrita sem invalidação', invalidated: 'Escrita com invalidação' };
+const language = select('#language');
+let copy;
 let report;
+let status = 'idle';
+
+function showStatus(key) {
+  status = key;
+  select('#status').textContent = copy[key];
+}
+
+function setLanguage() {
+  copy = messages[language.value];
+  document.documentElement.lang = language.value;
+  document.title = 'CIXP · ' + copy.title;
+  language.setAttribute('aria-label', copy.language);
+  for (const item of document.querySelectorAll('[data-copy]')) {
+    item.textContent = copy[item.dataset.copy];
+  }
+  showStatus(status);
+  if (report) render(report);
+}
+
+language.onchange = setLanguage;
+setLanguage();
 
 function meter(count, stale) {
   const field = document.createElement('span');
@@ -24,20 +48,20 @@ function render({ authors, history }) {
   });
   const values = {};
   select('#cases').replaceChildren();
-  for (const [key, name] of Object.entries(names)) {
+  for (const key of ['reads', 'writes', 'invalidated']) {
     const row = document.createElement('div');
     row.className = 'grid';
     const label = document.createElement('span');
-    label.textContent = name;
+    label.textContent = copy[key];
     const { evidence } = history.find(({ unit }) => unit.body.scenario === key).unit.body;
     values[key] = evidence.staleReads;
     row.append(label, meter(evidence.originReads, false), meter(evidence.staleReads, true));
     select('#cases').append(row);
   }
-  select('#finding').textContent = 'Invalidar o cache após a escrita reduziu as leituras desatualizadas de ' +
-    values.writes + ' para ' + values.invalidated + ' neste teste.';
+  select('#finding').textContent = copy.finding.replace('{a}', values.writes).replace('{b}', values.invalidated);
+  run.textContent = copy.repeat;
   select('pre').textContent = JSON.stringify(history, null, 2);
-  select('summary').textContent = 'Inspecionar os ' + history.length + ' registros assinados';
+  select('summary').textContent = copy.records.replace('{n}', history.length);
   select('#results').hidden = false;
 }
 
@@ -45,16 +69,17 @@ run.onclick = async () => {
   run.disabled = true;
   select('details').open = false;
   select('#results').hidden = true;
-  select('#status').textContent = 'Executando três nós…';
+  report = null;
+  setLanguage();
+  showStatus('busy');
   try {
     const response = await fetch('run', { method: 'POST', headers: { 'X-CIXP': 'demo' } });
     if (!response.ok) throw Error();
     report = await response.json();
     render(report);
-    select('#status').textContent = 'Réplica e retratação verificadas';
-    run.textContent = 'Executar novamente';
+    showStatus('success');
   } catch {
-    select('#status').textContent = 'Falha na execução. Confira o terminal e tente novamente.';
+    showStatus('error');
   } finally {
     run.disabled = false;
   }
