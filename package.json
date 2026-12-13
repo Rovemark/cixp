@@ -1,0 +1,16 @@
+{
+  "name": "@rovemark/cixp",
+  "version": "0.0.1",
+  "description": "Local peer-to-peer lab for signed, reproducible learning experiences",
+  "license": "Apache-2.0",
+  "repository": "github:Rovemark/cixp",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "bin": { "cixp": "bin/cixp.js" },
+  "exports": "./src/index.js",
+  "files": ["bin", "src", "test", "spec", "README.pt-BR.md", "CHANGELOG.md"],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/cixp.js demo"
+  }
+}

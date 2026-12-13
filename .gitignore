@@ -1,0 +1,8 @@
+node_modules/
+.cixp/
+*.sqlite*
+*.tgz
+.env
+.env.*
+*.pem
+.DS_Store
