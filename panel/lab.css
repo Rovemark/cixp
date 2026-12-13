@@ -1,0 +1,47 @@
+* { box-sizing: border-box }
+body { margin:0; background:#0b111a; color:#f2f6ff; font:16px/1.5 system-ui,sans-serif }
+header,main { width:min(1080px,92%); margin:auto }
+header,.status,article,header strong { display:flex; align-items:center; gap:16px }
+header { padding:21px 0; color:#a5b6ca }
+header strong { font-size:23px; color:white; letter-spacing:-1px; gap:11px }
+i { height:19px; width:19px; border:4px dotted #9be9df; border-radius:50% }
+small { font:600 12px ui-monospace,monospace; letter-spacing:1.6px; color:#9be9df }
+header small { margin-left:auto }
+.cover { padding:36px 42px; border-radius:15px; background:linear-gradient(90deg,#081624 1%,#081624e6 34%,#08162410 83%),url(forest) center/cover; border:1px solid #27394c }
+h1 { font-size:clamp(32px,4vw,50px); letter-spacing:-.055em; margin:10px 0; line-height:1.12 }
+p { color:#c2d2e4; margin:8px 0 20px }
+.cover p { max-width:455px }
+button { cursor:pointer; color:#071f26; background:#92e5d9; font:650 15px system-ui; border:none; border-radius:8px; padding:12px 21px }
+button:hover { background:#b4fff3 }
+button:disabled { opacity:.65; cursor:wait }
+.status { justify-content:space-between }
+h2 { font-size:21px; margin:24px 0 15px; letter-spacing:-.035em }
+output { margin-top:10px; color:#9be9df; font-size:14px }
+.nodes,.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
+article,details { background:#131e2b; padding:18px 22px; border:1px solid #293749; border-radius:12px }
+article b { color:#a8ceff; font:600 20px monospace; padding:12px 17px; border-radius:50%; background:#213655 }
+h3 { margin:0; font-size:17px }
+article span,.labels,footer { font-size:14px; color:#a5b6ca }
+.grid { padding:12px 0; border-bottom:1px solid #263242 }
+.grid span { display:flex; align-items:center; gap:4px }
+em { width:9%; max-width:24px; height:12px; background:#253449; border-radius:3px }
+.filled { background:#91c4ff }
+.bad { background:#ffa37a }
+strong.count { min-width:26px; font:600 16px monospace }
+#finding { margin-top:16px; color:#9be9df }
+summary { cursor:pointer; font-weight:600 }
+details p { margin:16px 0 }
+pre { overflow:auto; font-size:13px; color:#c8e3fb }
+footer { padding:23px 0 32px }
+@media(max-width:700px) {
+  .nodes { grid-template-columns:1fr; gap:8px }
+  .cover { padding:24px; background-image:linear-gradient(#07122090,#071220e6),url(forest) }
+  .grid { font-size:13px; gap:10px; grid-template-columns:1fr 1fr 1fr; overflow-wrap:anywhere }
+  .grid span { gap:2px }
+  .status { flex-wrap:wrap; gap:0 }
+  output { margin:0 0 8px }
+  article { padding:10px }
+  header span { display:none }
+  strong.count { min-width:16px }
+  details { padding:14px }
+}

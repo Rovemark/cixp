@@ -1,10 +1,28 @@
 # CIXP · Protocolo de intercâmbio de inteligência coletiva
 
-[English](README.md) · [Perfil de comunicação](spec/cache-lab.md) · [Baixar v0.0.1](https://github.com/Rovemark/cixp/releases/tag/v0.0.1)
+**The Internet of Intelligences** · [Rovemark](https://github.com/Rovemark) · [English](README.md)
 
-O CIXP investiga como uma inteligência pode testar a experiência de outra, registrar uma exceção e devolver o resultado ao autor. A primeira versão é um laboratório de linha de comando com três processos independentes no mesmo computador. Cada nó tem um par de chaves Ed25519 e um banco SQLite próprio.
+[Baixar v0.0.1](https://github.com/Rovemark/cixp/releases/tag/v0.0.1) · [Guia completo](docs/guia.md) · [Whitepaper em PDF](docs/CIXP-Whitepaper-PT.pdf) · [Manifesto](MANIFESTO.md) · [Perfil de comunicação](spec/cache-lab.md)
 
-## Instalar e experimentar
+![Ilustração conceitual da Wood Wide Web sob as raízes de três árvores](assets/forest.png)
+
+## A ideia que veio da floresta
+
+Filamentos de fungos podem ligar raízes de plantas diferentes. A imagem da **Wood Wide Web** inspirou a Rovemark a investigar o que pode viajar por uma conexão entre inteligências. Como saber se uma experiência recebida ajudou alguém a tomar uma decisão melhor? [Estudo de campo](https://doi.org/10.1038/41557) · [Revisão da evidência](https://www.nature.com/articles/s41559-023-01986-1)
+
+O CIXP investiga como uma inteligência pode testar a experiência de outra, registrar uma exceção e devolver o resultado ao autor. O laboratório usa três processos independentes no mesmo computador, com interface visual ou linha de comando. Cada nó tem um par de chaves Ed25519 e um banco SQLite próprio.
+
+## Abrir o painel
+
+1. Baixe o [CIXP Lab em ZIP](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1.zip), confira o [SHA-256](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS-Lab.txt) e extraia a pasta. É necessário ter Node.js 22.13 ou superior.
+2. Abra `CIXP.command` no Mac ou `CIXP.cmd` no Windows. No Linux ou em qualquer terminal compatível, execute `node panel/start.js` na pasta extraída.
+3. Clique em **Executar experimento**. Inspecione as assinaturas, baixe o relatório em JSON e repita com novas identidades. Use Ctrl+C para encerrar o painel.
+
+![Captura do painel após a recuperação de uma experiência com o autor offline](assets/lab.png)
+
+O ZIP é um complemento da release v0.0.1. O pacote original e os arquivos automáticos da tag trazem a demonstração pelo terminal.
+
+## Instalar pela linha de comando
 
 Use Node.js 22.13 ou superior com o módulo nativo `node:sqlite`. Algumas versões exibem um aviso de que o SQLite é experimental. Baixe o pacote e o arquivo SHA256SUMS da versão acima e confira o resumo SHA-256. Na pasta do download, execute:
 
@@ -48,6 +66,6 @@ O comando `run` calcula a medição localmente. Para registrar uma contestação
 
 ## Limites desta versão
 
-Somente cenários sintéticos predefinidos. A transferência depende de sincronização explícita com uma porta conhecida em 127.0.0.1. O serviço expõe a processos locais todo o histórico compartilhado, inclusive réplicas e retratações. Mantenha o diretório do nó privado porque o banco contém a chave privada sem cifragem. Cada banco aceita até 256 registros. A descoberta pública, o painel gráfico e os instaladores nativos ficam para versões futuras.
+Somente cenários sintéticos predefinidos. A transferência depende de sincronização explícita com uma porta conhecida em 127.0.0.1. O serviço expõe a processos locais todo o histórico compartilhado, inclusive réplicas e retratações. Mantenha o diretório do nó privado porque o banco contém a chave privada sem cifragem. Cada banco aceita até 256 registros. O painel controla a demonstração local. A descoberta pública e os instaladores nativos ficam para versões futuras.
 
 Idealização de Andre Ambrósio · Rovemark. Código e documentação técnica públicos sob [Apache-2.0](LICENSE).

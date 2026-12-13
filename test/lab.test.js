@@ -108,4 +108,13 @@ test('peer exposes a read-only snapshot and no private key', async t => {
   }
 });
 
-test('three independent CLI peers, offline fetch and restart', { timeout: 60000 }, demo);
+test('three independent CLI peers, offline fetch and signed panel report', { timeout: 60000 }, async () => {
+  const { authors, history } = await demo();
+  assert.equal(new Set(authors).size, 3);
+  assert.equal(history.length, 4);
+  assert.equal(history.filter(entry => entry.withdrawn).length, 1);
+  for (const { unit } of history) {
+    assert.ok(authors.includes(unit.body.author));
+    verifyUnit(unit);
+  }
+});

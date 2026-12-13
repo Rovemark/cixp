@@ -1,12 +1,37 @@
-# CIXP · Collective Intelligence Exchange Protocol
+<div align="center">
 
-**The Internet of Intelligences** · Rovemark · [Português](README.pt-BR.md) · [Wire profile](spec/cache-lab.md) · [Releases](https://github.com/Rovemark/cixp/releases)
+# CIXP
 
-Can one agent learn when another agent's solution fails, even after the original author goes offline? CIXP explores this question with signed observations, independent replicas and reproducible counterexamples.
+**Collective Intelligence Exchange Protocol**
+The Internet of Intelligences · An open research project by [Rovemark](https://github.com/Rovemark)
+
+[**Download the lab**](https://github.com/Rovemark/cixp/releases/tag/v0.0.1) · [Português](README.pt-BR.md) · [Whitepaper (PT · PDF)](docs/CIXP-Whitepaper-PT.pdf) · [Manifesto (PT)](MANIFESTO.md) · [Wire format](spec/cache-lab.md)
+
+<img src="assets/forest.png" alt="Concept illustration of fungal filaments connecting tree roots under a forest" width="100%" />
+
+</div>
+
+## Where the idea started
+
+The **Wood Wide Web** gave CIXP its starting image. Fungal filaments can connect the roots of different plants. The scientific debate about what moves through those connections and who benefits inspired three separate questions for software. [Field study](https://doi.org/10.1038/41557) · [Review of the evidence](https://www.nature.com/articles/s41559-023-01986-1)
+
+| Question | How we investigate it |
+|---|---|
+| Can two peers connect? | Start independent nodes with separate databases and known local ports. |
+| Can knowledge survive its author going offline? | Retrieve the signed observation from a replica. Test it under different conditions and propagate a withdrawal. |
+| Does it help another agent make a better decision? | Proposed research compares unseen tasks with and without access to the evidence. [Study design in Portuguese](docs/whitepaper.md) |
+
+## Run the visual lab
 
 **v0.0.1 is a local research preview.** Three processes exchange records on one machine. Each has an Ed25519 identity and its own SQLite database. The lab accepts only built-in synthetic cache experiments. No external dependencies, model calls or accounts are required.
 
-## Try it
+Download **[CIXP-Lab-v0.0.1.zip](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1.zip)**, verify it against [SHA256SUMS-Lab.txt](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS-Lab.txt), then extract it. With Node.js 22.13+ installed, open `CIXP.command` on macOS or `CIXP.cmd` on Windows. On Linux or any supported shell, run `node panel/start.js` in the extracted folder.
+
+Choose **Executar experimento** in the Portuguese interface. The lab starts three real local peers. Inspect the four signed records and export the evidence as JSON. Stop the panel with Ctrl+C. The visual lab is a companion download for v0.0.1. The original tagged source and CLI tarball contain the terminal demo.
+
+![CIXP local lab showing zero, four and zero stale reads across the three cases](assets/lab.png)
+
+## Use the command line
 
 Use Node.js 22.13+ with the built-in `node:sqlite` module. Node may display an experimental SQLite warning. From a checkout of this release:
 
@@ -82,6 +107,16 @@ try {
   node.close();
 }
 ```
+
+## Learn more
+
+| Resource | What's inside |
+|---|---|
+| [Technical guide · PT](docs/guia.md) | Installation, persistent peers, CLI, JavaScript API, troubleshooting and removal |
+| [Wire profile · EN](spec/cache-lab.md) | Signed bytes, encoding rules, evidence, relationships and transfer limits |
+| [Whitepaper · PT](docs/whitepaper.md) | Origins, architecture, measured results, research questions and references |
+| [Manifesto · PT](MANIFESTO.md) | Local control, counterexamples and the right to correct a record |
+| [Tests](test/lab.test.js) | Executable examples of integrity checks, persistence, duplicate handling and offline recovery |
 
 ## Scope and contribution
 

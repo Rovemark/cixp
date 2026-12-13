@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIXP · Laboratório local</title>
+  <link rel="stylesheet" href="lab.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+<header><strong><i></i>CIXP</strong><span>Rovemark</span><small>LOCAL &nbsp; / &nbsp; v0.0.1</small></header>
+<main>
+  <section class="cover">
+    <small>LABORATÓRIO DE CACHE</small>
+    <h1>O que a rede aprende?</h1>
+    <p>Três nós testam uma estratégia de cache. Descubra o que acontece quando o autor fica offline e o dado original muda.</p>
+    <button id="run">Executar experimento</button>
+  </section>
+  <div class="status"><h2>Rede local</h2><output id="status" role="status">Aguardando execução</output></div>
+  <div class="nodes">
+    <article><b>A</b><div><h3>Autor</h3><span>Publica a experiência</span></div></article>
+    <article><b>B</b><div><h3>Réplica</h3><span>Preserva a evidência</span></div></article>
+    <article><b>C</b><div><h3>Avaliador</h3><span>Testa duas variações</span></div></article>
+  </div>
+  <section id="results" hidden>
+    <h2>Oito leituras por cenário</h2>
+    <div class="grid labels"><span>Cenário</span><span>Consultas à origem</span><span>Leituras desatualizadas</span></div>
+    <div id="cases"></div>
+    <p id="finding"></p>
+    <details><summary>Inspecionar os registros assinados</summary>
+      <p>O autor retirou a recomendação original após receber as avaliações. A assinatura e as evidências continuam verificáveis.</p>
+      <button id="export">Baixar evidências em JSON</button>
+      <pre></pre>
+    </details>
+  </section>
+  <footer>Dados sintéticos · Processos temporários no seu computador · Ctrl+C no terminal encerra o painel</footer>
+</main>
+</body>
+</html>

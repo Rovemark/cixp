@@ -85,6 +85,7 @@ export async function demo() {
     assert.equal(history.length, 4);
     assert.equal(history.find(entry => entry.unit.id === original.id).withdrawn, true);
     console.log('A → B → C   Author restarted. Retraction verified. All 4 records preserved.');
+    return { authors: [a.author, b.author, c.author], history };
   } finally {
     await Promise.all([...peers.keys()].map(stop));
     rmSync(root, { recursive: true, force: true });
