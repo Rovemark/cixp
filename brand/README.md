@@ -34,14 +34,14 @@ Blue marks action and emphasis only. The full set of tokens lives in [site/brand
 
 ## Art
 
-The images in [art/](art/) were generated with an image model from written prompts and contain no text or logos: the mycelium ring used behind the headline, the ivory plate with three peers, and the roots under the forest floor.
+The images in `brand/art/` were generated with an image model from written prompts and contain no text or logos: the [mycelium ring](art/hero-ring.jpg) used behind the headline, the [ivory plate with three peers](art/mycelium-ivory.jpg), and the [roots under the forest floor](art/roots-dark.jpg).
 
 ## README images
 
-Every image in the README is an HTML page in [readme-src/](readme-src/) rendered by headless Chrome. To rebuild all six after changing a page:
+Every image in the README is an HTML page in `brand/readme-src/` rendered by headless Chrome. To rebuild all six after changing a page:
 
 ```sh
 bash brand/readme-src/render.sh   # needs Google Chrome and ImageMagick 7
 ```
 
-Fonts are in [site/fonts/](../site/fonts/) under the SIL Open Font License.
+Fonts are in `site/fonts/` under the SIL Open Font License ([Manrope](../site/fonts/Manrope-OFL.txt), [IBM Plex Mono](../site/fonts/IBMPlexMono-OFL.txt)).
