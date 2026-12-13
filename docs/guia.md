@@ -1,6 +1,6 @@
 # Guia de operação e integração · CIXP 0.0.1
 
-[Início](../README.pt-BR.md) · [Whitepaper](whitepaper.md) · [Manifesto](../MANIFESTO.md) · [Formato dos registros](../spec/cache-lab.md)
+[Idiomas](README.md) · [Início](../README.pt-BR.md) · [Whitepaper](whitepaper.md) · [Manifesto](../MANIFESTO.md) · [Formato dos registros](../spec/cache-lab.md)
 
 ## Escolha um caminho
 
@@ -15,15 +15,15 @@
 
 ## Painel local
 
-1. Na [release pública](https://github.com/Rovemark/cixp/releases/tag/v0.0.1), baixe **CIXP-Lab-v0.0.1.zip** e extraia a pasta inteira. O pacote inclui o código do laboratório e os arquivos do painel.
+1. Na [release pública](https://github.com/Rovemark/cixp/releases/tag/v0.0.1), baixe **CIXP-Lab-v0.0.1-i18n.zip** e extraia a pasta inteira. O pacote inclui o código do laboratório e os arquivos do painel.
 2. Abra **CIXP.command** no macOS ou **CIXP.cmd** no Windows se o sistema permitir. Em qualquer plataforma com os requisitos, inclusive Linux, execute `node panel/start.js` na pasta extraída. Para copiar o endereço sem abrir o navegador automaticamente, acrescente `--no-open`.
-3. O terminal mostra um endereço temporário em 127.0.0.1. Mantenha-o aberto enquanto usa o painel e preserve a privacidade desse endereço. Clique em **Executar experimento**.
+3. O terminal mostra um endereço temporário em 127.0.0.1. Mantenha-o aberto enquanto usa o painel e preserve a privacidade desse endereço. Selecione **Português** em **Language** e clique em **Executar experimento**.
 4. Confira a identidade pública abreviada de cada nó e as medições. Abra **Inspecionar os 4 registros assinados** e baixe as evidências em JSON. A repetição cria outro conjunto de chaves.
 5. Use Ctrl+C no terminal para encerrar o painel. Os servidores do ensaio já terminaram quando o resultado aparece. O painel mostra a execução concluída.
 
 ![Resultado de uma execução do painel](../assets/lab.png)
 
-O arquivo original `rovemark-cixp-0.0.1.tgz` e os arquivos automáticos de código-fonte da tag oferecem a linha de comando. O ZIP complementar oferece também o painel. Confira o pacote original com `SHA256SUMS` e os complementos com `SHA256SUMS-Lab.txt`. No macOS, execute `shasum -a 256 CIXP-Lab-v0.0.1.zip`. No Linux, use `sha256sum`. No PowerShell, use `Get-FileHash .\CIXP-Lab-v0.0.1.zip -Algorithm SHA256`. Compare o digest integral com o arquivo correspondente.
+O arquivo original `rovemark-cixp-0.0.1.tgz` e os arquivos automáticos de código-fonte da tag oferecem a linha de comando. O ZIP complementar oferece também o painel. Confira o pacote original com `SHA256SUMS` e os complementos com `SHA256SUMS-i18n.txt`. No macOS, execute `shasum -a 256 CIXP-Lab-v0.0.1-i18n.zip`. No Linux, use `sha256sum`. No PowerShell, use `Get-FileHash .\CIXP-Lab-v0.0.1-i18n.zip -Algorithm SHA256`. Compare o digest integral com o arquivo correspondente.
 
 ## Instalar a ferramenta de linha de comando
 
@@ -49,6 +49,12 @@ O teste usa uma chave, oito leituras e um valor inicial igual a 1. Nos dois cen�
 | `invalidated` | 2 | 0 | A primeira leitura após a escrita atualizou o cache |
 
 O quarto registro é uma retratação, sem medições. O primeiro continua visível com `withdrawn: true`. A invalidação de uma entrada de cache no experimento e a retirada de uma recomendação do histórico são operações diferentes.
+
+## Investigar dois tipos de erro
+
+Execute `node research/reproduce.js` na pasta do ZIP multilíngue e compare a saída com [os dados de referência](../research/results.json). O programa enumera 128 formas de intercalar escritas nas sete lacunas de oito leituras. O cache permanente economizou consultas, mas só acertou a sequência inteira quando não houve escrita. A invalidação imediata evitou 448 das 1.024 consultas à origem sem servir dados antigos. O modelo considera a invalidação instantânea e gratuita. A economia observada vale para esse conjunto sintético.
+
+O segundo teste mede a propagação de uma correção. Cruze a presença da réplica inicial com a chegada da retratação. Se B recebe a experiência e perde a retratação, C ainda vê o conselho como ativo após consultar B. Uma assinatura atesta autoria e integridade. Para saber se a recomendação continua válida, o consumidor precisa considerar também a atualização da réplica.
 
 ## Reproduzir a troca manualmente
 

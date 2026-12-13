@@ -2,7 +2,7 @@
 
 **The Internet of Intelligences** · [Rovemark](https://github.com/Rovemark) · [English](README.md)
 
-[Baixar v0.0.1](https://github.com/Rovemark/cixp/releases/tag/v0.0.1) · [Guia completo](docs/guia.md) · [Whitepaper em PDF](docs/CIXP-Whitepaper-PT.pdf) · [Manifesto](MANIFESTO.md) · [Perfil de comunicação](spec/cache-lab.md)
+[Baixar v0.0.1](https://github.com/Rovemark/cixp/releases/tag/v0.0.1) · [Sete idiomas](docs/README.md) · [Guia completo](docs/guia.md) · [Whitepaper em PDF](docs/CIXP-Whitepaper-PT.pdf) · [Manifesto](MANIFESTO.md) · [Perfil de comunicação](spec/cache-lab.md)
 
 ![Ilustração conceitual da Wood Wide Web sob as raízes de três árvores](assets/forest.png)
 
@@ -14,9 +14,9 @@ O CIXP investiga como uma inteligência pode testar a experiência de outra, reg
 
 ## Abrir o painel
 
-1. Baixe o [CIXP Lab em ZIP](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1.zip), confira o [SHA-256](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS-Lab.txt) e extraia a pasta. É necessário ter Node.js 22.13 ou superior.
+1. Baixe o [CIXP Lab em ZIP](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1-i18n.zip), confira o [SHA-256](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS-i18n.txt) e extraia a pasta. É necessário ter Node.js 22.13 ou superior.
 2. Abra `CIXP.command` no Mac ou `CIXP.cmd` no Windows. No Linux ou em qualquer terminal compatível, execute `node panel/start.js` na pasta extraída.
-3. Clique em **Executar experimento**. Inspecione as assinaturas, baixe o relatório em JSON e repita com novas identidades. Use Ctrl+C para encerrar o painel.
+3. Selecione **Português** em **Language** e clique em **Executar experimento**. Inspecione as assinaturas, baixe o relatório em JSON e repita com novas identidades. Use Ctrl+C para encerrar o painel.
 
 ![Captura do painel após a recuperação de uma experiência com o autor offline](assets/lab.png)
 

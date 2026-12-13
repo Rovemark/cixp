@@ -6,6 +6,10 @@ First experimental release of the Collective Intelligence Exchange Protocol by R
 - Create persistent identities, sign observations, replicate verified snapshots and query local history from the CLI or JavaScript.
 - Reproduce the wire format with [cache lab profile 1](https://github.com/Rovemark/cixp/blob/v0.0.1/spec/cache-lab.md).
 
+## Research companion · edition 2
+
+The multilingual ZIP attached to v0.0.1 adds the local web panel, seven guides, two reproducible experiments, a signed test vector and the expanded whitepaper and manifesto. The original tag and CLI archive retain their published contents. See the [release notes](https://github.com/Rovemark/cixp/releases/tag/v0.0.1) for the exact companion revision and checksums.
+
 ## Install
 
 Download the tarball and SHA256SUMS, verify the digest, then use Node.js 22.13+ with built-in SQLite.

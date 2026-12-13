@@ -8,7 +8,7 @@
   "engines": { "node": ">=22.13.0" },
   "bin": { "cixp": "bin/cixp.js" },
   "exports": "./src/index.js",
-  "files": ["bin", "src", "test", "spec", "README.pt-BR.md", "CHANGELOG.md"],
+  "files": ["bin", "src", "test", "spec", "panel", "assets/forest.png", "research", "README.pt-BR.md", "CHANGELOG.md"],
   "scripts": {
     "test": "node --test",
     "demo": "node bin/cixp.js demo"

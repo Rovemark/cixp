@@ -22,6 +22,7 @@ jobs:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - run: node --test
+      - run: node scripts/check-docs.js
       - name: Reproduce published results
         run: |
           node research/reproduce.js > "$RUNNER_TEMP/results.json"

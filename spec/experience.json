@@ -1,0 +1,16 @@
+{
+  "id": "6e37c70ab6e9ebf3173763092d43fb15bdfe5cc7347ac958e30d8d1ea119f360",
+  "body": {
+    "protocol": "cixp/cache-lab/1",
+    "kind": "experience",
+    "author": "iiIWbcLgBmu7CMA2UYGJz-ACh1LfwSfBuTgMw245Ow8",
+    "target": null,
+    "scenario": "reads",
+    "evidence": {
+      "baselineReads": 8,
+      "originReads": 1,
+      "staleReads": 0
+    }
+  },
+  "signature": "vSPVWbqwgGPZe1z8ltp7NCo51xY2c3PUr2j18kaLvM_wnyzAoX-WhQOHeAs89DguGuQbC3jw8OppQSZTDucBBw"
+}

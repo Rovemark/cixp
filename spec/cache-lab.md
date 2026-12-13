@@ -26,6 +26,10 @@ The envelope has exactly three fields: `id`, `body`, `signature`. The body below
 3. Sign the same prefixed bytes directly with Ed25519. Encode the 64-byte signature as unpadded base64url. The author field is the public JWK x value.
 4. On receipt, recompute the evidence, require the exact schema, reconstruct the signed bytes and check ID, signature and relations. Inputs are checked after JSON parsing. The receiver stores only validated envelopes.
 
+### Reference vector
+
+[experience.json](experience.json) contains a complete, publicly verifiable envelope. Reconstruct the bytes and expect the digest `6e37c70ab6e9ebf3173763092d43fb15bdfe5cc7347ac958e30d8d1ea119f360`. The [conformance test](../test/vector.test.js) checks field reordering, changed evidence and a bad signature. The fixture contains only the public key.
+
 ## Semantics
 
 | Kind | Target | Scenario and evidence |

@@ -2,126 +2,128 @@
 
 # CIXP
 
-**Collective Intelligence Exchange Protocol**
-The Internet of Intelligences · An open research project by [Rovemark](https://github.com/Rovemark)
+**Collective Intelligence Exchange Protocol**<br />
+An open research project by [Rovemark](https://github.com/Rovemark)
 
-[**Download the lab**](https://github.com/Rovemark/cixp/releases/tag/v0.0.1) · [Português](README.pt-BR.md) · [Whitepaper (PT · PDF)](docs/CIXP-Whitepaper-PT.pdf) · [Manifesto (PT)](MANIFESTO.md) · [Wire format](spec/cache-lab.md)
+[![Verification](https://github.com/Rovemark/cixp/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Rovemark/cixp/actions/workflows/verify.yml)
+[![Release](https://img.shields.io/github/v/release/Rovemark/cixp?color=137768)](https://github.com/Rovemark/cixp/releases/latest)
+[![Node.js 22.13 or later](https://img.shields.io/badge/Node.js-22.13%2B-245871)](package.json)
+[![License](https://img.shields.io/badge/license-Apache--2.0-137768)](LICENSE)
+[![Guides](https://img.shields.io/badge/guides-7_languages-245871)](docs/README.md)
 
-<img src="assets/forest.png" alt="Concept illustration of fungal filaments connecting tree roots under a forest" width="100%" />
+[**Download the lab**](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1-i18n.zip) · [**Read the whitepaper**](docs/whitepaper.en.md) · [**Manifesto**](MANIFESTO.en.md) · [**PDF edition**](docs/CIXP-Whitepaper-EN.pdf) · [**Protocol**](spec/cache-lab.md)
+
+<img src="assets/forest.png" alt="Underground fungal threads connecting tree roots in a forest" width="100%" />
 
 </div>
 
-## Where the idea started
+## What should survive when an agent goes offline?
 
-The **Wood Wide Web** gave CIXP its starting image. Fungal filaments can connect the roots of different plants. The scientific debate about what moves through those connections and who benefits inspired three separate questions for software. [Field study](https://doi.org/10.1038/41557) · [Review of the evidence](https://www.nature.com/articles/s41559-023-01986-1)
+An agent discovers that caching cuts eight requests down to one. A second agent keeps a signed copy. A third tries the same strategy on changing data and gets four wrong answers. **How can the exception travel as far as the original advice?**
 
-| Question | How we investigate it |
-|---|---|
-| Can two peers connect? | Start independent nodes with separate databases and known local ports. |
-| Can knowledge survive its author going offline? | Retrieve the signed observation from a replica. Test it under different conditions and propagate a withdrawal. |
-| Does it help another agent make a better decision? | Proposed research compares unseen tasks with and without access to the evidence. [Study design in Portuguese](docs/whitepaper.md) |
+CIXP lets peers publish a measured observation, test it under changed conditions and carry the author's withdrawal alongside the original. The first release is a working local experiment. The larger research question is whether this exchange helps independent agents solve unfamiliar problems.
 
-## Run the visual lab
+[English](docs/en.md) · [Brazilian Portuguese](docs/guia.md) · [Spanish](docs/es.md) · [French](docs/fr.md) · [German](docs/de.md) · [Japanese](docs/ja.md) · [Simplified Chinese](docs/zh-CN.md)
 
-**v0.0.1 is a local research preview.** Three processes exchange records on one machine. Each has an Ed25519 identity and its own SQLite database. The lab accepts only built-in synthetic cache experiments. No external dependencies, model calls or accounts are required.
+## Run the experiment
 
-Download **[CIXP-Lab-v0.0.1.zip](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1.zip)**, verify it against [SHA256SUMS-Lab.txt](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS-Lab.txt), then extract it. With Node.js 22.13+ installed, open `CIXP.command` on macOS or `CIXP.cmd` on Windows. On Linux or any supported shell, run `node panel/start.js` in the extracted folder.
+Use **Node.js 22.13+ with built-in SQLite**. The lab runs on your computer with synthetic data, zero external packages and no model account.
 
-Choose **Executar experimento** in the Portuguese interface. The lab starts three real local peers. Inspect the four signed records and export the evidence as JSON. Stop the panel with Ctrl+C. The visual lab is a companion download for v0.0.1. The original tagged source and CLI tarball contain the terminal demo.
+**From a download** · [Get the multilingual ZIP](https://github.com/Rovemark/cixp/releases/download/v0.0.1/CIXP-Lab-v0.0.1-i18n.zip), [check the SHA-256 digest](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS-i18n.txt) and extract the entire folder. Run `node panel/start.js` inside it. The archive also includes `CIXP.command` for macOS and `CIXP.cmd` for Windows.
 
-![CIXP local lab showing zero, four and zero stale reads across the three cases](assets/lab.png)
-
-## Use the command line
-
-Use Node.js 22.13+ with the built-in `node:sqlite` module. Node may display an experimental SQLite warning. From a checkout of this release:
+**From source**
 
 ```sh
-git clone --branch v0.0.1 https://github.com/Rovemark/cixp.git
+git clone https://github.com/Rovemark/cixp.git
 cd cixp
-node bin/cixp.js demo
-node --test
+node panel/start.js
 ```
 
-Alternatively, download the `.tgz` and `SHA256SUMS` from the [v0.0.1 release](https://github.com/Rovemark/cixp/releases/tag/v0.0.1). Check the digest before installing from the downloaded file:
+Choose **Run experiment**. Compare the three rows, expand the four signed records and download the JSON report. Run again to generate fresh identities. Stop the panel with Ctrl+C.
+
+[![English lab showing all three peers, the cache failure and the verified withdrawal](assets/lab-en.png)](docs/en.md)
+
+<details>
+<summary>Prefer the terminal? Run the original v0.0.1 CLI</summary>
+
+Download [the CLI archive](https://github.com/Rovemark/cixp/releases/download/v0.0.1/rovemark-cixp-0.0.1.tgz) and compare its digest with [SHA256SUMS](https://github.com/Rovemark/cixp/releases/download/v0.0.1/SHA256SUMS).
 
 ```sh
 npm install -g ./rovemark-cixp-0.0.1.tgz
-cixp --version
 cixp demo
 ```
 
-## What happens in the demo?
+Inside the multilingual ZIP or a current checkout, run `node bin/cixp.js demo` without installing anything. The [original tag](https://github.com/Rovemark/cixp/tree/v0.0.1) contains the terminal experiment. The multilingual ZIP on the same release includes the panel, research scripts and expanded documentation.
+
+</details>
+
+## Follow one observation
+
+Each peer owns an Ed25519 key and a SQLite database. The arrows below show the direction of the records. Every transfer starts with an explicit pull by the receiver.
 
 ```mermaid
 sequenceDiagram
     participant A as A · Author
     participant B as B · Replica
     participant C as C · Evaluator
-    B->>A: Pull signed observation
-    Note over A: Process stops
-    C->>B: Retrieve and verify original
-    C->>C: Test writes with and without invalidation
-    B->>C: Pull two evaluations
-    Note over A: Restart with original key
-    A->>B: Recover counterexamples
-    B->>A: Pull author retraction
-    C->>B: Verify withdrawal and history
+    A->>B: Signed result for a stable value
+    Note over A: Author goes offline
+    B->>C: Original observation
+    Note over C: Write before read five
+    C->>B: Two signed evaluations
+    Note over A: Author returns with the same key
+    B->>A: Counterexample and repair
+    A->>B: Signed withdrawal
+    B->>C: History with all four records
 ```
 
-Eight repeated reads require one origin request with caching. A write before read five makes four cached responses stale. Invalidating on write restores correctness with two origin requests. The demo checks these numbers and all four records, then removes its temporary nodes. This deterministic experiment tests replication and evidence handling. Evaluating transfer to unseen tasks is future work.
+**A signature can still verify after the advice has expired.** A withdrawal marks the original in local history. A replica that misses the withdrawal can keep serving an apparently active recommendation. The second experiment below reproduces that failure.
 
-## Run two persistent nodes
+## Reproduce the research
 
-In terminal A, publish explicitly and start a read-only peer:
+![Origin requests and stale reads across the three eight-read experiments](assets/cache-results-en.png)
+
+One extra request fixes four stale answers in the demonstration. To find out how often the trade-off holds in this model, we tried every way to place a write in the seven gaps between eight reads.
+
+| Strategy | Origin requests | Stale reads | Fully correct runs |
+|---|---:|---:|---:|
+| Read directly | 1,024 | 0 | 128 of 128 |
+| Keep the cached value | 128 | 769 | 1 of 128 |
+| Invalidate on each write | 576 | 0 | 128 of 128 |
+
+Immediate invalidation saved **448 origin requests** in this enumeration. The model assumes free, instantaneous invalidation. It measures neither production latency nor learning gains in AI models.
 
 ```sh
-cixp publish --dir .cixp/a --case reads --share
-cixp serve --dir .cixp/a --port 7401
+node --test
+node research/reproduce.js
 ```
 
-In terminal B, pull the signed history, query it and run a private comparison:
+Compare the output with [the reference results](research/results.json). The [reproduction script](research/reproduce.js) also runs four local network controls, independently varying whether the replica receives the first observation and the later withdrawal.
 
-```sh
-cixp sync --dir .cixp/b --port 7401
-cixp recall --dir .cixp/b
-cixp run --case writes
-cixp verify --dir .cixp/b
-```
+## From the Wood Wide Web to CIXP
 
-Use the original 64-character ID with `cixp publish --dir .cixp/b --case writes --target ID --share` to record an evaluation. To share it back, serve B on another port and sync A from B. The original author can use `cixp retract --dir .cixp/a --id ID --share`. Pull again to observe the withdrawal. Stop a server with Ctrl+C. See `cixp --help` for all commands.
+Fungal threads can connect the roots of different plants. The [field research](https://doi.org/10.1038/41557) and the [debate over its interpretation](https://www.nature.com/articles/s41559-023-01986-1) inspired a distinction that matters to software too. Establishing a connection, demonstrating transfer and showing a benefit each require their own evidence.
 
-## JavaScript API
+The [manifesto](MANIFESTO.en.md) explains why a participant should be free to stay silent, challenge a claim or leave. The [whitepaper](docs/whitepaper.en.md) specifies the bytes, examines failures at the storage limit and proposes a study that could disprove the case for sharing.
 
-Run this example from the project root as an ES module. The package also exports these functions from `@rovemark/cixp` when installed as a local dependency.
+## Build an independent peer
 
-```js
-import { Store, experiment, verifyUnit } from './src/index.js';
-
-const node = new Store('.cixp/example');
-try {
-  console.log(experiment('writes'));
-  const unit = node.publish('invalidated', { share: true });
-  verifyUnit(unit);
-  console.log(node.recall(unit.id));
-} finally {
-  node.close();
-}
-```
-
-## Learn more
-
-| Resource | What's inside |
+| Start here | What you can check |
 |---|---|
-| [Technical guide · PT](docs/guia.md) | Installation, persistent peers, CLI, JavaScript API, troubleshooting and removal |
-| [Wire profile · EN](spec/cache-lab.md) | Signed bytes, encoding rules, evidence, relationships and transfer limits |
-| [Whitepaper · PT](docs/whitepaper.md) | Origins, architecture, measured results, research questions and references |
-| [Manifesto · PT](MANIFESTO.md) | Local control, counterexamples and the right to correct a record |
-| [Tests](test/lab.test.js) | Executable examples of integrity checks, persistence, duplicate handling and offline recovery |
+| [Operator guide](docs/en.md) | Run three persistent peers, stop the author and inspect recovery |
+| [JavaScript API](src/index.js) | Embed a store, publish a measurement and pull a snapshot |
+| [Wire profile](spec/cache-lab.md) | Reconstruct the bytes, verify the signature and validate relationships |
+| [Signed example](spec/experience.json) and [test](test/vector.test.js) | Check a second implementation against a fixed public record |
+| [Release history](CHANGELOG.md) | Distinguish the tagged CLI from companion downloads |
 
-## Scope and contribution
+**Operating boundary** · Keep ports on `127.0.0.1`. Local clients can read the entire served history, including withdrawn records. Keep the database private because it contains an unencrypted key. Stores hold at most 256 records. This preview accepts only predefined cache scenarios. It has no public peer discovery or remote code execution.
 
-A serving node makes its full verified history available to local clients, including imported records and withdrawn originals. Keep its directory private. Pull only from trusted loopback ports. The lab limits each store to 256 records. Review [transport and privacy limits](spec/cache-lab.md) before running.
+## What would move the research forward?
 
-To contribute, open an issue with a reproducible case, expected behavior and actual result. Include a test with protocol changes. Use synthetic examples and keep credentials, databases and personal data out of reports.
+1. Implement a second reader in another language and compare its output with the signed example.
+2. Measure how long a correction takes to reach each peer under intermittent connectivity.
+3. Compare agents on unseen tasks with and without shared observations. Include the cost of verification and publish negative results.
 
-Created by Andre Ambrósio at Rovemark. Code and technical documentation in this repository are licensed under [Apache-2.0](LICENSE).
+Start with the [contribution guide](CONTRIBUTING.md) and target `develop`. [Report a bug or propose an experiment](https://github.com/Rovemark/cixp/issues/new/choose) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+
+Created by Andre Ambrósio at Rovemark. Code and technical documentation are available under [Apache-2.0](LICENSE).
