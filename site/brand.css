@@ -1,0 +1,27 @@
+@font-face{font-family:Manrope;src:url(fonts/Manrope-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope-Medium.ttf) format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope-SemiBold.ttf) format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/IBMPlexMono-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+:root{
+  --graphite:#111318; --ivory:#f4f1ea; --blue:#3455e8; --blue-strong:#2442d1; --steel:#a7afbd;
+  --bg:#f6f3ec; --card:#fff; --surface-2:#efebe1; --ink:#111318; --muted:#5f6470; --line:rgba(17,19,24,.12);
+  --band:#101217; --band-2:#181b23; --on-band:#f4f1ea; --on-band-muted:#aeb5c2; --band-line:rgba(255,255,255,.10);
+  --shadow-md: 0 2px 4px rgba(17,19,24,.05), 0 24px 60px -18px rgba(17,19,24,.20);
+  --mono:'IBM Plex Mono',monospace;
+  --sans:Manrope,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:400 1rem/1.6 var(--sans)}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+h1,h2{font-weight:600;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+h1 em{display:block;font-style:normal;color:#c9d2ff;width:fit-content;margin:auto}
+@supports (background-clip:text){
+  h1 em{background:linear-gradient(105deg,#fff,#c9d2ff 33%,#adb5ff 58%,#7794ff);background-clip:text;color:transparent;padding:0 .07em .24em;margin-bottom:-.24em}
+}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--blue-strong);font:400 12px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+@media (forced-colors:active){
+  h1 em{color:CanvasText;background:none}
+  .eyebrow::before{border-top:1px solid}
+}

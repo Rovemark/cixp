@@ -23,9 +23,8 @@ jobs:
       - name: Assemble the page and the images it uses
         run: |
           mkdir -p _site/assets
-          cp site/index.html _site/
-          cp assets/forest-hero.jpg assets/lifecycle-en.png assets/lifecycle-pt.png \
-             assets/lab-demo-en.gif assets/lab-demo-pt.gif assets/social-preview.jpg _site/assets/
+          cp -R site/index.html site/brand.css site/favicon.svg site/fonts site/img _site/
+          cp assets/lab-demo-en.gif assets/lab-demo-pt.gif assets/social-preview.jpg _site/assets/
           for f in $(grep -o 'assets/[A-Za-z0-9._-]*' site/index.html | sort -u); do
             test -f "_site/$f" || { echo "missing $f"; exit 1; }
           done

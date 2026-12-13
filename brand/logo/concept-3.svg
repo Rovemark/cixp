@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke="#111318" stroke-width="76" role="img" aria-labelledby="title">
+  <title id="title">CIXP · Enlace</title>
+  <g transform="rotate(45 256 256)">
+    <path d="M142 236v-60a114 114 0 0 1 228 0v60M142 276v60a114 114 0 0 0 228 0v-60"/>
+    <path d="M256 176v160" stroke-width="66"/>
+  </g>
+</svg>

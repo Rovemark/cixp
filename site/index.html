@@ -10,197 +10,330 @@
 <meta property="og:image" content="https://rovemark.github.io/cixp/assets/social-preview.jpg" />
 <meta property="og:url" content="https://rovemark.github.io/cixp/" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a121c'/%3E%3Cg fill='%238fe3cf'%3E%3Ccircle cx='16' cy='7' r='3'/%3E%3Ccircle cx='8' cy='22' r='3'/%3E%3Ccircle cx='24' cy='22' r='3'/%3E%3C/g%3E%3Cpath d='M16 7 8 22M16 7l8 15M8 22h16' stroke='%238fe3cf' stroke-width='1.5' fill='none' opacity='.55'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/Manrope-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Manrope-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="brand.css">
 <style>
-:root{
-  --bg:#0a121c; --bg2:#0e1924; --card:#111d29; --line:#223446; --line2:#2c4258;
-  --ink:#eef4f7; --ink2:#c2d2db; --ink3:#93a9b6;
-  --mint:#8fe3cf; --mint-hi:#b8f0e2; --mint-ink:#062019; --nav:rgba(10,18,28,.86); --glass:rgba(14,25,36,.6); --code:#07101a; --win:#0f1f22; --now:#0f2220; --blue:#9cc8ff; --coral:#ffb08c; --green:#7fd8b8;
-  --max:1120px; --r:16px;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Helvetica Neue",Arial,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
 html[data-lang="en"] body [lang="pt-BR"],html[data-lang="pt-BR"] body [lang="en"]{display:none!important}
-a{color:var(--mint);text-underline-offset:3px}
-a:hover{color:var(--mint-hi)}
-:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:16px;top:8px;transform:translateY(-200%);min-height:44px;display:inline-flex;align-items:center;background:var(--mint);color:var(--mint-ink);padding:8px 14px;border-radius:8px;font-weight:600;z-index:10}
+:root{--gutter:clamp(20px,5vw,80px);--gap:clamp(16px,1.5vw,24px)}
+.wrap{max-width:1200px;width:calc(100% - 2 * var(--gutter));margin:auto}
+a{color:var(--blue-strong);text-underline-offset:4px}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+:is(.nav,.hero,.band) :focus-visible{outline-color:#c9d2ff}
+img{display:block;max-width:100%;height:auto}
+.icon{display:block;flex:none;width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+ul,ol{list-style:none;padding:0}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.skip{position:absolute;background:white;z-index:10;top:1rem;left:1rem;padding:14px;transform:translateY(-160%)}
 .skip:focus{transform:none}
+.nav,.nav ul,.langs,.nav a,.menu,.ctas,.btn,.kicker,.facts li,.copy{display:flex;align-items:center}
+.nav{position:absolute;inset:14px 0 auto;z-index:4;gap:22px;padding:10px 14px 10px 22px;color:var(--on-band);background:#14171f;border:1px solid #ffffff24;border-radius:20px;backdrop-filter:blur(18px);font-size:14px;font-weight:500}
+.nav a,.menu,.langs button{min-width:44px;min-height:44px;justify-content:center;text-decoration:none}
+nav a{padding:0 14px;border-radius:10px;color:#d1d5df}
+nav a:hover,.langs button:hover,.menu:hover{background:#ffffff0f;color:white}
+.menu{display:none}
+.langs{margin-left:auto;border-radius:12px;background:#070a1066;border:1px solid var(--band-line)}
+.langs button{font-size:13px;border-radius:10px;color:var(--on-band-muted)}
+.langs [aria-pressed=true]{color:white;background:#262a33;box-shadow:inset 0 0 0 1px var(--band-line)}
+.github{background:var(--ivory);color:var(--graphite);font-weight:700;gap:10px;border-radius:12px;padding:0 18px}
+.github:hover{background:#fff}
 
-/* nav */
-header.nav{position:sticky;top:0;z-index:5;background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
-.brand svg{flex:none}
-.brand small{font-weight:400;font-size:.875rem;color:var(--ink3);letter-spacing:0}
-.nav nav{margin-left:auto}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.nav ul a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:.9375rem}
-.nav ul a:hover{background:var(--card);color:var(--ink)}
-.langs{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px}
-.langs button{font:600 .8125rem var(--sans);background:none;border:0;color:var(--ink2);padding:0 12px;border-radius:999px;cursor:pointer;min-height:44px;min-width:44px}
-.langs button[aria-pressed="true"]{background:var(--mint);color:var(--mint-ink)}
+/* Eclipse */
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:#05070d linear-gradient(#05070d,#0c0e12);color:var(--on-band);padding-top:clamp(125px,10vw,152px)}
+.hero .wrap{position:relative;z-index:2}
+.kicker{display:inline-flex;gap:9px;font-size:13px;font-weight:500;background:#0f121a;border:1px solid #bbc7ff40;border-radius:99px;padding:7px 16px;color:#d7dbe6}
+.kicker .icon{color:#8ca1ff}
+h1{font-size:clamp(3rem,7.2vw,6.75rem);line-height:1;margin:26px auto 0}
+.lead{margin:28px auto 0;color:var(--on-band-muted);max-width:33em;font-size:clamp(1rem,1.3vw,1.17rem);line-height:1.6;text-wrap:balance}
+.ctas{margin-top:30px;justify-content:center;gap:12px}
+.btn{justify-content:center;gap:11px;border:1px solid #ffffff38;min-height:50px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px;color:white}
+.primary{background:var(--blue);border-color:#627af7;box-shadow:0 5px 32px #3455e838}
+.primary:hover{background:var(--blue-strong)}
+.ghost{background:#191c25d9}
+.ghost:hover{background:#282c3a}
+.eclipse{position:relative;width:clamp(820px,100%,1540px);left:50%;transform:translateX(-50%);aspect-ratio:100/35;z-index:0;pointer-events:none}
+.eclipse img,.orbits{width:100%;position:absolute;left:0;top:54%;transform:translateY(-72%)}
+.eclipse img{mask-image:linear-gradient(transparent 12%,black 49%,black 93%,transparent),linear-gradient(90deg,transparent,black 8%,black 92%,transparent);mask-composite:intersect;animation:glow 8s ease-in-out infinite}
+.orbits{transform:translateY(-72.73%);overflow:visible;mask-image:linear-gradient(transparent,black 10%,black 90%,transparent);opacity:.76}
+@keyframes glow{0%,100%{opacity:.88}50%{opacity:1}}
+.facts{position:absolute;inset:0;color:#d3d9eb;font:400 13px/1.5 var(--mono)}
+.facts li{position:absolute;gap:.5em;border:1px solid #b6c4ff38;border-radius:10px;padding:8px 14px;background:#101421ed;box-shadow:0 6px 24px #02030a99}
+.facts li::before{content:"";width:6px;height:6px;background:#a6b8ff;border-radius:50%;box-shadow:0 0 12px #7491ff}
+.facts b{font-weight:400;color:white}
+.facts li:nth-child(1){right:69%;top:21%}
+.facts li:nth-child(2){right:74%;top:50%}
+.facts li:nth-child(3){left:69%;top:21%}
+.facts li:nth-child(4){left:74%;top:50%}
 
-/* hero */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;background:url(assets/forest-hero.jpg) center 60%/cover;opacity:.9}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,20,.97) 0%,rgba(7,13,20,.9) 40%,rgba(7,13,20,.45) 75%,rgba(7,13,20,.25) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
-.hero .wrap{position:relative;z-index:1;padding-top:clamp(72px,12vw,148px);padding-bottom:clamp(72px,10vw,128px)}
-.kicker{font:600 .8125rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mint);margin:0 0 20px}
-h1{font-size:clamp(2.75rem,7vw,5.25rem);line-height:.98;letter-spacing:-.045em;margin:0 0 24px;max-width:13ch;font-weight:800}
-.lead{font-size:clamp(1.125rem,2vw,1.375rem);line-height:1.5;color:var(--ink2);max-width:36rem;margin:0 0 36px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:1rem;border:1px solid transparent}
-.btn.primary{background:var(--mint);color:var(--mint-ink)}
-.btn.primary:hover{background:var(--mint-hi);color:var(--mint-ink)}
-.btn.ghost{border-color:var(--line2);color:var(--ink);background:var(--glass)}
-.btn.ghost:hover{border-color:var(--mint);color:var(--ink)}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin:44px 0 0;padding:0;list-style:none;font:400 .875rem var(--mono);color:var(--ink3)}
-.facts b{color:var(--ink);font-weight:800}
+/* Sections */
+section{padding:clamp(84px,10vw,140px) 0;border-top:1px solid var(--line)}
+.eyebrow{margin-bottom:22px}
+h2{font-size:clamp(2.2rem,3.65vw,3.36rem);max-width:23ch}
+h3,.cta b{font-weight:600;font-size:clamp(1.2rem,1.5vw,1.35rem);letter-spacing:-.025em;line-height:1.3;text-wrap:balance}
+.intro{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center;margin-bottom:56px}
+.sub,.after{font-size:clamp(1rem,1.28vw,1.125rem);color:var(--muted);line-height:1.7}
+p,li{text-wrap:pretty}
+.grid3,.records,.rules,.road,.cta,.timeline,.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.card,.road li,.cta a,.tablewrap{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:clamp(22px,2.2vw,34px);box-shadow:var(--shadow-md)}
+.card p,.road p,.rules li,.timeline p,.cta a>span,.records small{color:var(--muted)}
+.grid3 .card,.records .card{display:flex;flex-direction:column}
+.grid3 .icon{color:var(--blue);width:28px;height:28px;margin-bottom:28px}
+.card .was{margin:14px 0 24px}
+.card .now{border-top:1px solid var(--line);margin-top:auto;padding:22px 0 0 26px;color:var(--ink);position:relative}
+.card .now::before{content:"→";position:absolute;left:0;color:var(--blue)}
+#how,#roadmap{background:var(--surface-2)}
+.network img{width:100%;filter:brightness(1.09);mix-blend-mode:multiply}
+.timeline,.road,.cta{grid-template-columns:repeat(4,minmax(0,1fr))}
+.timeline{margin-bottom:56px}
+.timeline li{position:relative}
+.point{display:grid;place-items:center;background:var(--card);width:54px;height:54px;border-radius:50%;color:var(--blue);border:1px solid var(--line);font-size:21px;margin-bottom:18px}
+.timeline li:not(:last-child)::before{content:"";position:absolute;left:54px;right:calc(-1 * var(--gap));top:27px;border-top:1px solid #3455e84d}
+.num,.records code,.pill{font:400 13px var(--mono);letter-spacing:.05em;color:var(--blue-strong)}
+.timeline .num{font-size:16px;vertical-align:2px}
+.timeline p,.road p,.principles p{margin-top:12px}
+.records code{font-size:15px}
+.records q{margin:18px 0 12px;font-size:1.2rem;letter-spacing:-.02em;line-height:1.45}
+.records small{font-size:14px}
+.rules,.road,.cta{margin-top:52px}
+.rules li{border-top:1px solid #11131835;padding:24px 10px 0 0}
+.rules b{display:block;margin-bottom:10px;color:var(--ink);font-weight:600;font-size:1.12rem}
 
-/* sections */
-section{padding:clamp(64px,9vw,112px) 0;border-bottom:1px solid var(--line)}
-.eyebrow{font:600 .75rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mint);margin:0 0 16px}
-h2{font-size:clamp(1.875rem,4vw,2.75rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;max-width:22ch}
-h3{font-size:1.1875rem;letter-spacing:-.01em;margin:0 0 8px}
-.sub{color:var(--ink2);max-width:44rem;margin:0 0 40px;font-size:1.125rem}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
-.card p{margin:0;color:var(--ink2)}
-.card .was{font-size:.9375rem;color:var(--ink3);margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.card .now{color:var(--ink)}
-.card .now::before{content:"→ ";color:var(--mint);font-weight:800}
-figure{margin:0}
-.shot{border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:var(--bg2)}
-figcaption{font-size:.875rem;color:var(--ink3);margin-top:12px}
-.records{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-.records code{font:600 .9375rem var(--mono);color:var(--blue)}
-.records .card:nth-child(2) code{color:var(--coral)}
-.records .card:nth-child(3) code{color:var(--green)}
-.records q{display:block;margin:12px 0;color:var(--ink);quotes:"“" "”"}
-.records small{color:var(--ink3);font-size:.875rem}
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:44px 0 0;padding:0;list-style:none}
-.rules li{border-top:2px solid var(--mint);padding-top:16px;color:var(--ink2)}
-.rules b{display:block;color:var(--ink);margin-bottom:8px;font-size:1.0625rem}
+/* Lab */
+.band{background:var(--band);color:var(--on-band);--muted:var(--on-band-muted);--line:var(--band-line)}
+.band .eyebrow,.band a{color:#b5c3ff}
+.lab{display:grid;grid-template-columns:1.32fr 1fr;gap:5%;align-items:start}
+.lab>*{min-width:0}
+.shot{overflow:hidden;border-radius:18px;border:1px solid #ffffff2e;background:#070910;box-shadow:0 20px 50px #02030855}
+.shot img{width:100%}
+figcaption,.note{font-size:15px;color:var(--muted);margin-top:18px}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+figcaption{display:flex;align-items:center;gap:16px;justify-content:space-between}
+.playback{font-size:13px;border:1px solid #ffffff38;border-radius:10px;min-height:44px;white-space:nowrap;padding:0 12px;color:var(--on-band)}
+.playback:hover{background:var(--band-2)}
+.playback[aria-pressed=true] .play,.playback[aria-pressed=false] .stop{display:none}
+.copy{font-size:14px;gap:9px;min-height:44px;border:1px solid #ffffff38;background:var(--band-2);border-radius:10px;padding:0 14px}
+.copy:hover{border-color:#b5c3ff}
+.copy[data-done]::after{content:"✓";color:#b5c3ff}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border:1px solid var(--line);background:#080a10;color:#d1daff;border-radius:14px;font:400 14px/1.9 var(--mono)}
+.steps{margin-top:30px;counter-reset:step;color:#d6dbe5}
+.steps li{margin:16px 0;position:relative;padding-left:42px}
+.steps li::before{position:absolute;left:0;top:0;counter-increment:step;content:counter(step,decimal-leading-zero);color:#b5c3ff;font:400 14px/26px var(--mono)}
+.note,.after{line-height:1.75}
+.note a,.after a{position:relative;white-space:nowrap;display:inline-block;min-width:44px;line-height:44px;margin-block:-8px}
 
-/* lab */
-.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}
-pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto;font:400 .875rem/1.7 var(--mono);color:var(--ink)}
-pre .c{color:var(--ink3)}
-.codehead{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
-.copy{font:600 .8125rem var(--sans);background:var(--card);color:var(--ink2);border:1px solid var(--line2);border-radius:8px;padding:0 14px;cursor:pointer;min-height:44px;min-width:44px}
-.copy[data-done]::after{content:" ✓";color:var(--mint)}
-.copy:hover{color:var(--ink);border-color:var(--mint)}
-.steps{margin:24px 0 0;padding-left:1.25rem;color:var(--ink2)}
-.steps li{margin-bottom:8px}
-.note{margin-top:20px;font-size:.9375rem;color:var(--ink3)}
 
-/* tables */
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:.96875rem}
-th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font:600 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);background:var(--bg2)}
-tbody tr:last-child td{border-bottom:0}
-td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
-th.n{text-align:right}
-tr.win td{background:var(--win)}
-tr.win td:first-child{box-shadow:inset 3px 0 0 var(--mint)}
-.bad{color:var(--coral);font-weight:800}
-.good{color:var(--mint);font-weight:800}
-td.us,th.us{background:var(--win);color:var(--ink)}
-thead th.us{color:var(--mint)}
-.after{margin-top:20px;color:var(--ink2);max-width:48rem}
+/* Data */
+.tablewrap{padding:0;overflow:hidden}
+table{width:100%;border-spacing:0;text-align:left;table-layout:fixed}
+td,th{padding:22px 24px;overflow-wrap:anywhere}
+th{font-weight:600}
+thead th{font:400 13px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tbody :is(th,td){border-top:1px solid var(--line)}
+td{color:#424857}
+.n{font-family:var(--mono);text-align:right}
+.win>*,.us{color:var(--blue-strong);background:#edf0ff}
+.win th{box-shadow:inset 4px 0 var(--blue)}
+.mobile-label{display:none}
+.after{max-width:85ch;margin-top:32px;font-size:16px}
 
-/* roadmap */
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
-.road li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
-.road li.now{border-color:var(--mint);background:var(--now)}
-.road .num{font:800 .8125rem var(--mono);color:var(--ink3);letter-spacing:.08em}
-.road li.now .num{color:var(--mint)}
-.road h3{margin:12px 0 8px}
-.road p{margin:0 0 12px;color:var(--ink2);font-size:.9375rem}
-.road .gate{font-size:.875rem;color:var(--ink3);border-top:1px solid var(--line);padding-top:12px;margin:0}
-.road .gate b{color:var(--ink2);font-weight:600}
-.pill{display:inline-block;font:800 .6875rem var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--mint);color:var(--mint-ink);padding:4px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
-
-/* quote + cta */
-.quote{font-size:clamp(1.5rem,3.4vw,2.25rem);line-height:1.25;letter-spacing:-.02em;max-width:30ch;margin:0 0 20px;font-weight:800}
-.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
-.cta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
-.cta a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-decoration:none;color:var(--ink)}
-.cta a:hover{border-color:var(--mint)}
-.cta a > span{display:block;color:var(--ink3);font-size:.9375rem;margin-top:8px}
-footer{padding:40px 0 56px;color:var(--ink3);font-size:.9375rem}
+/* Roadmap and closing */
+.road li,.cta a{padding:clamp(18px,1.8vw,28px)}
+.road li{display:flex;flex-direction:column;position:relative}
+.road h3{margin-top:24px}
+.road p{font-size:15px;margin-bottom:24px}
+.road .gate{font-size:14px;border-top:1px solid var(--line);padding-top:18px;margin:auto 0 0}
+.road .gate b{font-weight:600;color:var(--ink)}
+.road .now{border-color:var(--blue)}
+.pill{position:absolute;right:22px;top:20px;background:var(--blue);color:white;border-radius:99px;padding:4px 10px}
+.roots{width:100%;height:clamp(260px,32vw,430px);object-fit:cover;object-position:50% 37%;border-radius:20px}
+.principles{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--gap)}
+.principles .card{background:var(--band-2);box-shadow:none}
+.cta a{color:var(--ink);text-decoration:none}
+.cta a:hover{border-color:var(--blue)}
+.cta a::before{content:"↗";display:block;color:var(--blue);font-size:26px;margin-bottom:20px}
+.cta b{display:block}
+.cta a>span{display:block;margin-top:12px}
+footer{padding:32px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 4px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-@media (max-width:900px){
-  .grid3,.records,.rules,.cta{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .road{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lab{grid-template-columns:minmax(0,1fr)}
-  .nav ul{display:none}
-  .langs{margin-left:auto}
+@media (max-width:1050px){
+  .nav{gap:12px;padding-left:16px}
+  nav a{padding:0 9px}
+  .nav,.facts{font-size:13px}
+  .lab{grid-template-columns:1fr 1fr;gap:28px}
+  .road,.cta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road li,.cta a{padding:26px}
+  .timeline p,.card p,.rules li{font-size:15px}
+  td,th{padding:18px 14px;font-size:15px}
+  thead th{font-size:12px}
+  .facts li{font-size:12px;padding:6px 10px}
+  .facts li:nth-child(2){right:73%}
 }
-@media (max-width:600px){
-  .grid3,.records,.rules,.cta,.road,.principles{grid-template-columns:minmax(0,1fr)}
-  .nav .wrap{min-height:58px}
-  .facts{gap:14px 22px}
+@media (max-width:900px){
+  .menu{display:flex;order:1;border-radius:10px;font-size:18px}
+  .menu[aria-expanded=false]+nav{display:none}
+  nav{position:absolute;top:calc(100% + 6px);right:0;background:var(--band-2);padding:8px;border:1px solid var(--band-line);border-radius:14px;box-shadow:var(--shadow-md)}
+  .nav ul{display:block}
+  .nav ul a{justify-content:flex-start;padding:0 24px;font-size:15px}
+  h1{font-size:9vw}
+  .intro{gap:4%;margin-bottom:42px}
+  .lab{grid-template-columns:100%;gap:40px}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:32px}
+  .timeline li:nth-child(2)::before{display:none}
+  .card{padding:20px}
+  .records q{font-size:1.08rem}
+  .grid3 .card{padding:18px}
+  .grid3 h3{font-size:1.1rem}
+  .facts li:nth-child(2){right:70.5%}
+  .facts li:nth-child(4){left:70.5%}
+  .facts li:nth-child(odd){top:14%}
+  .tablewrap{font-size:14px}
+}
+@media (max-width:740px){
+  .nav{top:10px;width:calc(100% - 24px);gap:6px;padding:6px 6px 6px 14px;border-radius:16px}
+  .github{padding:0 12px;gap:4px}
+  .brand img{width:76px}
+  .intro,.grid3,.records,.rules,.principles{grid-template-columns:100%;gap:20px}
+  .grid3 .card,.card{padding:24px}
+  .grid3 h3{font-size:1.25rem}
+  .hero{padding-top:110px}
+  .kicker{font-size:12px;padding:6px 12px}
+  h1{font-size:clamp(2.45rem,12vw,4rem)}
+  .lead{margin-top:22px;max-width:30em}
+  .ctas{margin-top:24px;gap:10px}
+  .btn{padding:0 14px;min-height:48px;font-size:14px;gap:8px}
+  .hero{padding-bottom:118px}
+  .eclipse{width:max(720px,110%);margin-top:8px}
+  .facts{inset:100% auto auto 50%;width:calc(100vw - 40px);max-width:480px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(2,1fr);gap:14px 4px;margin-top:16px}
+  .facts li{position:static;padding:0;border:none;box-shadow:none;background:none;white-space:nowrap;gap:5px;justify-content:center}
+  .facts li::before{width:4px;height:4px}
+  .network{gap:0;margin-bottom:28px}
+  .network img{max-width:440px;margin:auto}
+  .rules,.cta,.road{margin-top:36px}
+  .rules li{padding-top:18px}
+  .roots{height:auto}
+  .mobile-label{display:block;color:var(--muted);font:500 13px/1.45 var(--sans);text-align:left}
+  .tablewrap{border:none;background:none;box-shadow:none;overflow:visible}
+  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  table,tbody{display:block}
+  tbody tr{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--shadow-md)}
+  tbody tr+tr{margin-top:16px}
+  tbody th{display:block;border:none;padding:18px;font-size:17px}
+  tbody td{display:grid;grid-template-columns:40% 1fr;gap:12px;padding:14px 18px;align-items:center}
+  .n{grid-template-columns:1fr auto}
+  .win .mobile-label,.us .mobile-label{color:inherit}
+  .win{border-color:var(--blue)}
+  footer .wrap{justify-content:center;text-align:center}
+}
+@media (max-width:540px){
+  section{padding:72px 0}
+  .ctas{flex-direction:column}
+  .btn{width:100%;max-width:280px}
+  .timeline,.road,.cta{grid-template-columns:100%}
+  .timeline li{padding-left:66px}
+  .point{position:absolute;top:0;left:0;width:46px;height:46px;font-size:18px}
+  .timeline li:not(:last-child)::before{display:block;inset:46px auto -32px 23px;border-left:1px solid #3455e84d;border-top:none}
+  .road p{margin-bottom:16px}
+  .cta a::before{float:right;margin:0 0 0 12px;line-height:1}
+  .eyebrow{font-size:11px;margin-bottom:16px}
+  .codehead h3{font-size:18px}
+  pre{font-size:13px;padding:16px}
+  pre span{display:inline-block;max-width:100%;padding-left:1.5em;text-indent:-1.5em}
+  .intro{margin-bottom:32px}
+}
+@media (max-width:370px){
+  .nav{gap:3px;padding-left:8px}
+  .brand img{width:65px}
+  .github .icon{display:none}
+  .facts{width:100vw}
+  .facts li,.kicker{font-size:11px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .enter{animation:enter .55s ease-out}
+  @keyframes enter{from{opacity:.22;transform:translateY(14px)}}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 @media (forced-colors:active){
-  .btn,.card,.road li,.cta a,.langs button{border:1px solid CanvasText}
-  .langs button[aria-pressed="true"]{outline:2px solid Highlight}
+  .eclipse img,.orbits,.network img,.roots{display:none}
+  .eclipse{width:100%;aspect-ratio:auto;transform:none;left:auto}
+  .hero{padding-bottom:48px}
+  .facts{display:flex;position:static;justify-content:center;flex-wrap:wrap;gap:16px;transform:none;width:auto;margin:32px auto 0}
+  .facts li{position:static}
+  .brand{forced-color-adjust:none;background:var(--graphite);border-radius:8px}
+  .btn,.card,.road li,.cta a,.langs button,.nav,.github,.menu,.point{border:1px solid CanvasText}
+  .langs button[aria-pressed=true]{outline:2px solid Highlight}
+  .nav,.facts li{background:Canvas}
+  .win th,.us{border-left:3px solid Highlight}
 }
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="pt-BR">Pular para o conteúdo</span></a>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="CIXP">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><g fill="#8fe3cf"><circle cx="16" cy="7" r="3"/><circle cx="8" cy="22" r="3"/><circle cx="24" cy="22" r="3"/></g><path d="M16 7 8 22M16 7l8 15M8 22h16" stroke="#8fe3cf" stroke-width="1.5" fill="none" opacity=".55"/></svg>
-      CIXP <small>Rovemark</small>
-    </a>
-    <nav aria-label="Sections">
+<header class="nav wrap">
+  <a class="brand" href="#top" aria-label="CIXP"><img src="img/cixp-logo-white.svg" alt="CIXP" width="94" height="34"></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sections">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><span class="sr">Menu</span>
+  </button>
+  <nav id="sections" aria-label="Sections">
       <ul>
         <li><a href="#how"><span lang="en">How it works</span><span lang="pt-BR">Como funciona</span></a></li>
         <li><a href="#lab"><span lang="en">Try it</span><span lang="pt-BR">Teste</span></a></li>
         <li><a href="#results"><span lang="en">Results</span><span lang="pt-BR">Resultados</span></a></li>
         <li><a href="#roadmap"><span lang="en">Roadmap</span><span lang="pt-BR">Roteiro</span></a></li>
-        <li><a href="https://github.com/Rovemark/cixp">GitHub</a></li>
       </ul>
     </nav>
     <div class="langs" role="group" aria-label="Language / Idioma">
       <button type="button" data-set="en" aria-pressed="true">EN</button>
       <button type="button" data-set="pt-BR" aria-pressed="false">PT</button>
     </div>
-  </div>
+  <a class="github" href="https://github.com/Rovemark/cixp">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </header>
 
 <main id="main">
 <div class="hero" id="top">
   <div class="wrap">
-    <p class="kicker"><span lang="en">Rovemark · open research</span><span lang="pt-BR">Rovemark · pesquisa aberta</span></p>
-    <h1>The Internet of Intelligences</h1>
+    <p class="kicker"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4q0 8-8 8 8 0 8 8 0-8 8-8-8 0-8-8ZM19 1v6m-3-3h6"/></svg><span lang="en">v0.0.1 · open research · Apache-2.0</span><span lang="pt-BR">v0.0.1 · pesquisa aberta · Apache-2.0</span></p>
+    <h1><span lang="en">The Internet of <em>Intelligences</em></span><span lang="pt-BR">A Internet das <em>Inteligências</em></span></h1>
     <p class="lead">
       <span lang="en">What one agent learns, others can verify, challenge and correct, even after the author goes offline.</span>
       <span lang="pt-BR">O que um agente aprende, outros podem verificar, contestar e corrigir, mesmo depois que o autor sai do ar.</span>
     </p>
     <div class="ctas">
-      <a class="btn primary" href="#lab"><span lang="en">Run the lab in one minute</span><span lang="pt-BR">Rode o laboratório em um minuto</span></a>
-      <a class="btn ghost" href="https://github.com/Rovemark/cixp"><span lang="en">View on GitHub</span><span lang="pt-BR">Ver no GitHub</span></a>
+      <a class="btn primary" href="#lab"><span lang="en">Try it in one minute</span><span lang="pt-BR">Teste em um minuto</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="btn ghost" lang="en" href="https://github.com/Rovemark/cixp/blob/main/docs/whitepaper.en.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 2 2 5v15q5-3 10 1 5-4 10-1V5q-5-3-10 1v15"/></svg>Read the whitepaper</a>
+      <a class="btn ghost" lang="pt-BR" href="https://github.com/Rovemark/cixp/blob/main/docs/whitepaper.md"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 2 2 5v15q5-3 10 1 5-4 10-1V5q-5-3-10 1v15"/></svg>Leia o whitepaper</a>
     </div>
+  </div>
+  <div class="eclipse">
+    <img src="img/hero-ring.jpg" width="1920" height="1280" alt="" loading="eager" fetchpriority="high">
+    <svg class="orbits" aria-hidden="true" viewBox="-720 -800 1440 1100" fill="none">
+      <g fill="#bccbff" opacity=".52">
+        <circle cx="-592" cy="-648" r="1.6"/><circle cx="455" cy="-736" r="1.5"/>
+        <circle cx="-307" cy="-709" r="1.9"/><circle cx="57" cy="-738" r="1.3"/>
+        <circle cx="-624" cy="-396" r="1.1"/><circle cx="624" cy="-643" r="2.1"/>
+        <circle cx="-547" cy="-530" r="2.1"/><circle cx="424" cy="-414" r="1.9"/>
+        <circle cx="-378" cy="-571" r="1.1"/><circle cx="553" cy="-538" r="1.6"/>
+        <circle cx="-667" cy="-285" r="1.6"/><circle cx="673" cy="-358" r="1.4"/>
+        <circle cx="-297" cy="-368" r="1.7"/><circle cx="357" cy="-607" r="1.3"/>
+      </g>
+      <g stroke="#9aafff" stroke-opacity=".13">
+        <circle r="278"/><circle r="405"/><circle r="615"/><circle r="876"/>
+      </g>
+      <g fill="#abbcff" opacity=".65">
+        <circle cx="-146" cy="-237" r="2"/><circle cx="271" cy="-62" r="2"/>
+        <circle cx="225" cy="-337" r="2.5"/><circle cx="-371" cy="-162" r="2.5"/>
+        <circle cx="514" cy="-338" r="2"/><circle cx="-435" cy="-435" r="2"/>
+      </g>
+    </svg>
     <ul class="facts">
       <li><b>0</b> <span lang="en">dependencies</span><span lang="pt-BR">dependências</span></li>
       <li><b>Ed25519</b> <span lang="en">signatures</span><span lang="pt-BR">assinaturas</span></li>
@@ -210,26 +343,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div>
 
-<section aria-labelledby="problem-title">
+<section id="problem" aria-labelledby="problem-title">
   <div class="wrap">
     <p class="eyebrow"><span lang="en">The problem</span><span lang="pt-BR">O problema</span></p>
-    <h2 id="problem-title"><span lang="en">Agents learn alone, and they forget alone.</span><span lang="pt-BR">Agentes aprendem sozinhos, e esquecem sozinhos.</span></h2>
-    <p class="sub">
+    <div class="intro">
+      <h2 id="problem-title"><span lang="en">Agents learn alone, and they forget alone.</span><span lang="pt-BR">Agentes aprendem sozinhos, e esquecem sozinhos.</span></h2>
+      <p class="sub">
       <span lang="en">A session ends, a provider changes, one model replaces another. Whatever was discovered along the way usually disappears with it, and when advice does spread, its exceptions rarely follow.</span>
       <span lang="pt-BR">A sessão termina, o provedor muda, um modelo substitui outro. O que foi descoberto pelo caminho quase sempre some junto, e quando um conselho se espalha, as exceções dele raramente vão atrás.</span>
     </p>
+    </div>
     <div class="grid3">
       <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4ZM8 8h8m-8 4h4"/></svg>
         <h3><span lang="en">Knowledge dies with the session</span><span lang="pt-BR">O conhecimento morre com a sessão</span></h3>
         <p class="was"><span lang="en">The fix ships. The explanation stays in a chat log nobody else will read.</span><span lang="pt-BR">A correção vai para produção. A explicação fica num histórico que ninguém mais vai ler.</span></p>
         <p class="now"><span lang="en">A signed record any peer can hold, serve and verify, even with the author offline.</span><span lang="pt-BR">Um registro assinado que qualquer par guarda, serve e verifica, mesmo com o autor fora do ar.</span></p>
       </div>
       <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6ZM19 22a3 3 0 1 0 0-6 3 3 0 1 0 0 6ZM5 8v7q0 4 4 4h7M9 5h11m-4-4 4 4-4 4"/></svg>
         <h3><span lang="en">Advice travels, exceptions do not</span><span lang="pt-BR">O conselho viaja, a exceção não</span></h3>
         <p class="was"><span lang="en">"Cache this" spreads. "Unless the data changes" stays with whoever got burned.</span><span lang="pt-BR">"Use cache" se espalha. "Menos quando o dado muda" fica com quem se queimou.</span></p>
         <p class="now"><span lang="en">A counterexample is its own record, linked to the original, and follows it everywhere.</span><span lang="pt-BR">O contraexemplo é um registro próprio, ligado ao original, e segue o original por onde ele passou.</span></p>
       </div>
       <div class="card">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6M7 10l2 2 4-4"/></svg>
         <h3><span lang="en">Nobody can check the claim</span><span lang="pt-BR">Ninguém consegue conferir</span></h3>
         <p class="was"><span lang="en">You get a conclusion, not the measurement behind it.</span><span lang="pt-BR">Você recebe a conclusão, não a medição por trás dela.</span></p>
         <p class="now"><span lang="en">Every record carries its evidence. Rerun it and publish what you found.</span><span lang="pt-BR">Todo registro carrega a evidência. Repita o teste e publique o que encontrou.</span></p>
@@ -240,11 +378,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <p class="eyebrow"><span lang="en">How it works</span><span lang="pt-BR">Como funciona</span></p>
-    <h2 id="how-title"><span lang="en">Three peers, four signed records, one correction that arrives.</span><span lang="pt-BR">Três nós, quatro registros assinados, uma correção que chega.</span></h2>
-    <figure class="shot">
-      <img src="assets/lifecycle-en.png" data-en="assets/lifecycle-en.png" data-pt="assets/lifecycle-pt.png" data-alt-en="The life of one observation: A observes and signs, B keeps a copy while A is offline, C challenges with signed counterexamples, A returns and signs a withdrawal that reaches C through B" data-alt-pt="A vida de uma observação: A observa e assina, B guarda uma cópia enquanto A está fora do ar, C contesta com contraexemplos assinados, A volta e assina uma retratação que chega a C passando por B" width="2400" height="940" alt="The life of one observation: A observes and signs, B keeps a copy while A is offline, C challenges with signed counterexamples, A returns and signs a withdrawal that reaches C through B" loading="lazy" />
-    </figure>
+    <div class="intro network">
+      <div>
+        <p class="eyebrow"><span lang="en">How it works</span><span lang="pt-BR">Como funciona</span></p>
+        <h2 id="how-title"><span lang="en">Three peers, four signed records, one correction that arrives.</span><span lang="pt-BR">Três nós, quatro registros assinados, uma correção que chega.</span></h2>
+      </div>
+      <img src="img/mycelium-ivory.jpg" width="1000" height="667" loading="lazy" alt="">
+    </div>
+    <ol class="timeline">
+      <li>
+        <div class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg></div>
+        <h3><span class="num">01</span> <span lang="en">Observe</span><span lang="pt-BR">Observar</span></h3>
+        <p><span lang="en">A measures a cache strategy: 8 origin requests drop to 1. A signs the result with its key.</span><span lang="pt-BR">A mede uma estratégia de cache: 8 consultas à origem caem para 1. A assina o resultado com sua chave.</span></p>
+      </li>
+      <li>
+        <div class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9ZM15 5V3H3v12h2"/></svg></div>
+        <h3><span class="num">02</span> <span lang="en">Survive</span><span lang="pt-BR">Sobreviver</span></h3>
+        <p><span lang="en">A goes offline. B already holds a signed copy, and C verifies it without ever reaching A.</span><span lang="pt-BR">A sai do ar. B já guarda uma cópia assinada, e C a verifica sem nunca falar com A.</span></p>
+      </li>
+      <li>
+        <div class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M9 3v6L3 19q-1 2 2 2h14q3 0 2-2L15 9V3M7 13h10"/></svg></div>
+        <h3><span class="num">03</span> <span lang="en">Challenge</span><span lang="pt-BR">Contestar</span></h3>
+        <p><span lang="en">C adds a write before the fifth read. Four answers go stale. C publishes signed counterexamples.</span><span lang="pt-BR">C coloca uma escrita antes da quinta leitura. Quatro respostas ficam velhas. C publica contraexemplos assinados.</span></p>
+      </li>
+      <li>
+        <div class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4-7.48M8 11l4 4L22 4"/></svg></div>
+        <h3><span class="num">04</span> <span lang="en">Correct</span><span lang="pt-BR">Corrigir</span></h3>
+        <p><span lang="en">A returns with the same key, reads the evaluations and withdraws the advice. The withdrawal reaches C through B.</span><span lang="pt-BR">A volta com a mesma chave, lê as avaliações e retira o conselho. A retratação chega a C passando por B.</span></p>
+      </li>
+    </ol>
     <div class="records">
       <div class="card"><code>experience</code><q lang="en">I tried this, under these conditions, and measured this.</q><q lang="pt-BR">Testei isto, nestas condições, e medi isto.</q><small><span lang="en">Signed by the author</span><span lang="pt-BR">Assinado pelo autor</span></small></div>
       <div class="card"><code>evaluation</code><q lang="en">I tried it under different conditions, and here is what happened.</q><q lang="pt-BR">Testei em outras condições, e aconteceu isto.</q><small><span lang="en">Signed by any peer</span><span lang="pt-BR">Assinado por qualquer par</span></small></div>
@@ -258,21 +420,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="lab" aria-labelledby="lab-title">
+<section class="band" id="lab" aria-labelledby="lab-title">
   <div class="wrap">
     <p class="eyebrow"><span lang="en">Try it</span><span lang="pt-BR">Teste</span></p>
-    <h2 id="lab-title"><span lang="en">Run the whole experiment on your computer.</span><span lang="pt-BR">Rode o experimento inteiro no seu computador.</span></h2>
-    <p class="sub"><span lang="en">Node.js 22.13 or later. No packages, no model account, no API key. Nothing leaves your machine.</span><span lang="pt-BR">Node.js 22.13 ou superior. Nenhum pacote, nenhuma conta de modelo, nenhuma chave de API. Nada sai da sua máquina.</span></p>
+    <div class="intro">
+      <h2 id="lab-title"><span lang="en">Run the whole experiment on your computer.</span><span lang="pt-BR">Rode o experimento inteiro no seu computador.</span></h2>
+      <p class="sub"><span lang="en">Node.js 22.13 or later. No packages, no model account, no API key. Nothing leaves your machine.</span><span lang="pt-BR">Node.js 22.13 ou superior. Nenhum pacote, nenhuma conta de modelo, nenhuma chave de API. Nada sai da sua máquina.</span></p>
+    </div>
     <div class="lab">
       <figure>
         <div class="shot">
-          <img src="assets/lab-demo-en.gif" data-en="assets/lab-demo-en.gif" data-pt="assets/lab-demo-pt.gif" data-alt-en="The CIXP lab running: three peers, the author goes offline, four stale reads are found and the signed withdrawal is verified" data-alt-pt="O laboratório do CIXP rodando: três nós, o autor sai do ar, quatro leituras desatualizadas aparecem e a retratação assinada é verificada" width="960" height="808" alt="The CIXP lab running: three peers, the author goes offline, four stale reads are found and the signed withdrawal is verified" loading="lazy" />
+          <img src="assets/lab-demo-en.gif" data-still-en="img/lab-en.webp" data-still-pt="img/lab-pt.webp" data-en="assets/lab-demo-en.gif" data-pt="assets/lab-demo-pt.gif" data-alt-en="The CIXP lab running: three peers, the author goes offline, four stale reads are found and the signed withdrawal is verified" data-alt-pt="O laboratório do CIXP rodando: três nós, o autor sai do ar, quatro leituras desatualizadas aparecem e a retratação assinada é verificada" width="960" height="808" alt="The CIXP lab running: three peers, the author goes offline, four stale reads are found and the signed withdrawal is verified" loading="lazy" />
         </div>
-        <figcaption><span lang="en">The real lab, recorded. Every run generates fresh identities.</span><span lang="pt-BR">O laboratório de verdade, gravado. Cada execução gera identidades novas.</span></figcaption>
+        <figcaption>
+          <span lang="en">The real lab, recorded. Every run generates fresh identities.</span><span lang="pt-BR">O laboratório de verdade, gravado. Cada execução gera identidades novas.</span>
+          <button type="button" class="playback" hidden>
+            <span class="play"><span lang="en">Play demo</span><span lang="pt-BR">Ver gravação</span></span>
+            <span class="stop"><span lang="en">Stop demo</span><span lang="pt-BR">Parar gravação</span></span>
+          </button>
+        </figcaption>
       </figure>
       <div>
-        <div class="codehead"><h3 style="margin:0"><span lang="en">Three commands</span><span lang="pt-BR">Três comandos</span></h3><button class="copy" type="button" data-copy="code-run"><span lang="en">Copy</span><span lang="pt-BR">Copiar</span></button></div>
-<pre id="code-run">git clone https://github.com/Rovemark/cixp.git
+        <div class="codehead"><h3><span lang="en">Three commands</span><span lang="pt-BR">Três comandos</span></h3><button class="copy" type="button" data-copy="code-run"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9ZM15 5V3H3v12h2"/></svg><span lang="en">Copy</span><span lang="pt-BR">Copiar</span></button></div>
+<pre id="code-run"><span>git clone https://github.com/Rovemark/cixp.git</span>
 cd cixp
 node panel/start.js</pre>
         <ol class="steps">
@@ -289,15 +459,32 @@ node panel/start.js</pre>
 <section id="results" aria-labelledby="results-title">
   <div class="wrap">
     <p class="eyebrow"><span lang="en">What the lab measured</span><span lang="pt-BR">O que o laboratório mediu</span></p>
-    <h2 id="results-title"><span lang="en">Every possible write schedule, checked.</span><span lang="pt-BR">Todas as ordens possíveis de escrita, conferidas.</span></h2>
-    <p class="sub"><span lang="en">We placed a write in every combination of the seven gaps between eight reads: 128 schedules per strategy.</span><span lang="pt-BR">Colocamos escritas em todas as combinações dos sete intervalos entre oito leituras: 128 ordens por estratégia.</span></p>
+    <div class="intro">
+      <h2 id="results-title"><span lang="en">Every possible write schedule, checked.</span><span lang="pt-BR">Todas as ordens possíveis de escrita, conferidas.</span></h2>
+      <p class="sub"><span lang="en">We placed a write in every combination of the seven gaps between eight reads: 128 schedules per strategy.</span><span lang="pt-BR">Colocamos escritas em todas as combinações dos sete intervalos entre oito leituras: 128 ordens por estratégia.</span></p>
+    </div>
     <div class="tablewrap">
       <table>
         <thead><tr><th scope="col"><span lang="en">Strategy</span><span lang="pt-BR">Estratégia</span></th><th scope="col" class="n"><span lang="en">Origin requests</span><span lang="pt-BR">Consultas à origem</span></th><th scope="col" class="n"><span lang="en">Stale reads</span><span lang="pt-BR">Leituras desatualizadas</span></th><th scope="col" class="n"><span lang="en">Fully correct runs</span><span lang="pt-BR">Execuções corretas</span></th></tr></thead>
         <tbody>
-          <tr><td><span lang="en">Always read the origin</span><span lang="pt-BR">Ler sempre da origem</span></td><td class="n"><span lang="en">1,024</span><span lang="pt-BR">1.024</span></td><td class="n">0</td><td class="n">128 / 128</td></tr>
-          <tr><td><span lang="en">Keep the cached value</span><span lang="pt-BR">Manter o valor em cache</span></td><td class="n">128</td><td class="n bad">769</td><td class="n">1 / 128</td></tr>
-          <tr class="win"><td><span lang="en">Invalidate on each write</span><span lang="pt-BR">Invalidar a cada escrita</span></td><td class="n good">576</td><td class="n good">0</td><td class="n good">128 / 128</td></tr>
+          <tr>
+            <th scope="row"><span lang="en">Always read the origin</span><span lang="pt-BR">Ler sempre da origem</span></th>
+            <td class="n"><span class="mobile-label" aria-hidden="true"><span lang="en">Origin requests</span><span lang="pt-BR">Consultas à origem</span></span><span><span lang="en">1,024</span><span lang="pt-BR">1.024</span></span></td>
+            <td class="n"><span class="mobile-label" aria-hidden="true"><span lang="en">Stale reads</span><span lang="pt-BR">Leituras desatualizadas</span></span><span>0</span></td>
+            <td class="n"><span class="mobile-label" aria-hidden="true"><span lang="en">Fully correct runs</span><span lang="pt-BR">Execuções corretas</span></span><span>128 / 128</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Keep the cached value</span><span lang="pt-BR">Manter o valor em cache</span></th>
+            <td class="n"><span class="mobile-label" aria-hidden="true"><span lang="en">Origin requests</span><span lang="pt-BR">Consultas à origem</span></span><span>128</span></td>
+            <td class="n bad"><span class="mobile-label" aria-hidden="true"><span lang="en">Stale reads</span><span lang="pt-BR">Leituras desatualizadas</span></span><span>769</span></td>
+            <td class="n"><span class="mobile-label" aria-hidden="true"><span lang="en">Fully correct runs</span><span lang="pt-BR">Execuções corretas</span></span><span>1 / 128</span></td>
+          </tr>
+          <tr class="win">
+            <th scope="row"><span lang="en">Invalidate on each write</span><span lang="pt-BR">Invalidar a cada escrita</span></th>
+            <td class="n good"><span class="mobile-label" aria-hidden="true"><span lang="en">Origin requests</span><span lang="pt-BR">Consultas à origem</span></span><span>576</span></td>
+            <td class="n good"><span class="mobile-label" aria-hidden="true"><span lang="en">Stale reads</span><span lang="pt-BR">Leituras desatualizadas</span></span><span>0</span></td>
+            <td class="n good"><span class="mobile-label" aria-hidden="true"><span lang="en">Fully correct runs</span><span lang="pt-BR">Execuções corretas</span></span><span>128 / 128</span></td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -308,17 +495,44 @@ node panel/start.js</pre>
 <section aria-labelledby="diff-title">
   <div class="wrap">
     <p class="eyebrow"><span lang="en">Why it is different</span><span lang="pt-BR">O que muda</span></p>
-    <h2 id="diff-title"><span lang="en">Not another way for agents to call each other.</span><span lang="pt-BR">Não é mais um jeito de agentes chamarem uns aos outros.</span></h2>
-    <p class="sub"><span lang="en">CIXP is about what agents learned, and whether anyone else should believe it. It sits beside the protocols you already use.</span><span lang="pt-BR">O CIXP trata do que os agentes aprenderam, e de por que alguém deveria acreditar nisso. Ele convive com os protocolos que você já usa.</span></p>
+    <div class="intro">
+      <h2 id="diff-title"><span lang="en">Not another way for agents to call each other.</span><span lang="pt-BR">Não é mais um jeito de agentes chamarem uns aos outros.</span></h2>
+      <p class="sub"><span lang="en">CIXP is about what agents learned, and whether anyone else should believe it. It sits beside the protocols you already use.</span><span lang="pt-BR">O CIXP trata do que os agentes aprenderam, e de por que alguém deveria acreditar nisso. Ele convive com os protocolos que você já usa.</span></p>
+    </div>
     <div class="tablewrap">
       <table>
         <thead><tr><th scope="col"></th><th scope="col"><span lang="en">Shared memory or vector store</span><span lang="pt-BR">Memória compartilhada ou banco vetorial</span></th><th scope="col"><span lang="en">MCP, A2A and similar</span><span lang="pt-BR">MCP, A2A e similares</span></th><th scope="col" class="us">CIXP</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><span lang="en">What moves</span><span lang="pt-BR">O que circula</span></th><td><span lang="en">Text and embeddings</span><span lang="pt-BR">Texto e embeddings</span></td><td><span lang="en">Tool calls and tasks</span><span lang="pt-BR">Chamadas e tarefas</span></td><td class="us"><span lang="en">Measured observations with evidence</span><span lang="pt-BR">Observações medidas, com evidência</span></td></tr>
-          <tr><th scope="row"><span lang="en">Who vouches</span><span lang="pt-BR">Quem garante</span></th><td><span lang="en">Whoever runs the store</span><span lang="pt-BR">Quem opera o banco</span></td><td><span lang="en">The caller, at that moment</span><span lang="pt-BR">Quem chama, naquele momento</span></td><td class="us"><span lang="en">The author's key, verifiable offline</span><span lang="pt-BR">A chave do autor, verificável sem conexão</span></td></tr>
-          <tr><th scope="row"><span lang="en">Fixing a mistake</span><span lang="pt-BR">Corrigir um erro</span></th><td><span lang="en">Overwrite or delete</span><span lang="pt-BR">Sobrescreve ou apaga</span></td><td><span lang="en">Out of scope</span><span lang="pt-BR">Fora do escopo</span></td><td class="us"><span lang="en">Signed counterexample and withdrawal</span><span lang="pt-BR">Contraexemplo e retratação assinados</span></td></tr>
-          <tr><th scope="row"><span lang="en">Author disappears</span><span lang="pt-BR">Se o autor some</span></th><td><span lang="en">Depends on the server</span><span lang="pt-BR">Depende do servidor</span></td><td><span lang="en">The call fails</span><span lang="pt-BR">A chamada falha</span></td><td class="us"><span lang="en">Any replica serves a verifiable copy</span><span lang="pt-BR">Qualquer réplica serve uma cópia verificável</span></td></tr>
-          <tr><th scope="row"><span lang="en">Central service</span><span lang="pt-BR">Serviço central</span></th><td><span lang="en">Usually</span><span lang="pt-BR">Em geral</span></td><td><span lang="en">Depends</span><span lang="pt-BR">Depende</span></td><td class="us"><span lang="en">None required</span><span lang="pt-BR">Nenhum</span></td></tr>
+          <tr>
+            <th scope="row"><span lang="en">What moves</span><span lang="pt-BR">O que circula</span></th>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">Shared memory or vector store</span><span lang="pt-BR">Memória compartilhada ou banco vetorial</span></span><span><span lang="en">Text and embeddings</span><span lang="pt-BR">Texto e embeddings</span></span></td>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">MCP, A2A and similar</span><span lang="pt-BR">MCP, A2A e similares</span></span><span><span lang="en">Tool calls and tasks</span><span lang="pt-BR">Chamadas e tarefas</span></span></td>
+            <td class="us"><span class="mobile-label" aria-hidden="true">CIXP</span><span><span lang="en">Measured observations with evidence</span><span lang="pt-BR">Observações medidas, com evidência</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Who vouches</span><span lang="pt-BR">Quem garante</span></th>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">Shared memory or vector store</span><span lang="pt-BR">Memória compartilhada ou banco vetorial</span></span><span><span lang="en">Whoever runs the store</span><span lang="pt-BR">Quem opera o banco</span></span></td>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">MCP, A2A and similar</span><span lang="pt-BR">MCP, A2A e similares</span></span><span><span lang="en">The caller, at that moment</span><span lang="pt-BR">Quem chama, naquele momento</span></span></td>
+            <td class="us"><span class="mobile-label" aria-hidden="true">CIXP</span><span><span lang="en">The author's key, verifiable offline</span><span lang="pt-BR">A chave do autor, verificável sem conexão</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Fixing a mistake</span><span lang="pt-BR">Corrigir um erro</span></th>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">Shared memory or vector store</span><span lang="pt-BR">Memória compartilhada ou banco vetorial</span></span><span><span lang="en">Overwrite or delete</span><span lang="pt-BR">Sobrescreve ou apaga</span></span></td>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">MCP, A2A and similar</span><span lang="pt-BR">MCP, A2A e similares</span></span><span><span lang="en">Out of scope</span><span lang="pt-BR">Fora do escopo</span></span></td>
+            <td class="us"><span class="mobile-label" aria-hidden="true">CIXP</span><span><span lang="en">Signed counterexample and withdrawal</span><span lang="pt-BR">Contraexemplo e retratação assinados</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Author disappears</span><span lang="pt-BR">Se o autor some</span></th>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">Shared memory or vector store</span><span lang="pt-BR">Memória compartilhada ou banco vetorial</span></span><span><span lang="en">Depends on the server</span><span lang="pt-BR">Depende do servidor</span></span></td>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">MCP, A2A and similar</span><span lang="pt-BR">MCP, A2A e similares</span></span><span><span lang="en">The call fails</span><span lang="pt-BR">A chamada falha</span></span></td>
+            <td class="us"><span class="mobile-label" aria-hidden="true">CIXP</span><span><span lang="en">Any replica serves a verifiable copy</span><span lang="pt-BR">Qualquer réplica serve uma cópia verificável</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Central service</span><span lang="pt-BR">Serviço central</span></th>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">Shared memory or vector store</span><span lang="pt-BR">Memória compartilhada ou banco vetorial</span></span><span><span lang="en">Usually</span><span lang="pt-BR">Em geral</span></span></td>
+            <td><span class="mobile-label" aria-hidden="true"><span lang="en">MCP, A2A and similar</span><span lang="pt-BR">MCP, A2A e similares</span></span><span><span lang="en">Depends</span><span lang="pt-BR">Depende</span></span></td>
+            <td class="us"><span class="mobile-label" aria-hidden="true">CIXP</span><span><span lang="en">None required</span><span lang="pt-BR">Nenhum</span></span></td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -338,11 +552,14 @@ node panel/start.js</pre>
   </div>
 </section>
 
-<section aria-labelledby="why-title">
+<section class="band" id="why" aria-labelledby="why-title">
   <div class="wrap">
     <p class="eyebrow"><span lang="en">Where it came from</span><span lang="pt-BR">De onde veio</span></p>
-    <h2 id="why-title" class="quote"><span lang="en">What could one intelligence learn from another it has never met?</span><span lang="pt-BR">O que uma inteligência poderia aprender com outra que nunca encontrou?</span></h2>
-    <p class="sub"><span lang="en">Below the forest floor, threads of a single fungus can reach the roots of different trees. The science behind that image also taught a discipline: a connection, a transfer and a benefit each need their own evidence. CIXP holds itself to the same standard.</span><span lang="pt-BR">Sob o chão da floresta, filamentos de um mesmo fungo podem alcançar raízes de árvores diferentes. A ciência por trás dessa imagem também ensinou uma disciplina: conexão, transferência e benefício exigem, cada um, a sua própria evidência. O CIXP se cobra o mesmo padrão.</span></p>
+    <div class="intro">
+      <h2 id="why-title" class="quote"><span lang="en">What could one intelligence learn from another it has never met?</span><span lang="pt-BR">O que uma inteligência poderia aprender com outra que nunca encontrou?</span></h2>
+      <p class="sub"><span lang="en">Below the forest floor, threads of a single fungus can reach the roots of different trees. The science behind that image also taught a discipline: a connection, a transfer and a benefit each need their own evidence. CIXP holds itself to the same standard.</span><span lang="pt-BR">Sob o chão da floresta, filamentos de um mesmo fungo podem alcançar raízes de árvores diferentes. A ciência por trás dessa imagem também ensinou uma disciplina: conexão, transferência e benefício exigem, cada um, a sua própria evidência. O CIXP se cobra o mesmo padrão.</span></p>
+    </div>
+    <img class="roots" src="img/roots-dark.jpg" width="1224" height="816" alt="" loading="lazy">
     <div class="principles">
       <div class="card"><h3><span lang="en">The right to stay quiet</span><span lang="pt-BR">O direito de ficar em silêncio</span></h3><p><span lang="en">Permission to solve a task and permission to share what was learned are separate decisions.</span><span lang="pt-BR">Permissão para resolver uma tarefa e permissão para compartilhar o que se aprendeu são decisões separadas.</span></p></div>
       <div class="card"><h3><span lang="en">An exception deserves to travel</span><span lang="pt-BR">A exceção merece viajar</span></h3><p><span lang="en">"It failed here, and I can show you how" should reach everyone who read the original.</span><span lang="pt-BR">"Falhou aqui, e eu mostro como" deve chegar a todos que leram o original.</span></p></div>
@@ -379,15 +596,30 @@ node panel/start.js</pre>
 (() => {
   const root = document.documentElement;
   const buttons = document.querySelectorAll('[data-set]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const playback = document.querySelector('.playback');
+  const demo = document.querySelector('.shot img');
+  const showDemo = playing => {
+    playback.setAttribute('aria-pressed', String(playing));
+    const pt = root.lang === 'pt-BR';
+    const gif = pt ? demo.dataset.pt : demo.dataset.en;
+    const still = pt ? demo.dataset.stillPt : demo.dataset.stillEn;
+    const localSource = location.protocol === 'file:' && location.pathname.endsWith('/site/index.html');
+    demo.src = playing ? (localSource ? '../' : '') + gif : still;
+    demo.alt = pt ? demo.dataset.altPt : demo.dataset.altEn;
+  };
+  playback.hidden = false;
+  playback.addEventListener('click', () => showDemo(playback.getAttribute('aria-pressed') !== 'true'));
+  motion.addEventListener('change', e => { if (e.matches) showDemo(false); });
   const set = lang => {
     root.dataset.lang = lang;
     root.lang = lang;
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === lang)));
     const pt = lang === 'pt-BR';
-    document.querySelectorAll('img[data-en]').forEach(img => {
-      img.src = pt ? img.dataset.pt : img.dataset.en;
-      img.alt = pt ? img.dataset.altPt : img.dataset.altEn;
-    });
+    document.title = 'CIXP · ' + (pt ? 'A Internet das Inteligências' : 'The Internet of Intelligences');
+    document.querySelector('nav').setAttribute('aria-label', pt ? 'Seções' : 'Sections');
+    const playing = playback.getAttribute('aria-pressed');
+    showDemo(playing === null ? !motion.matches : playing === 'true');
     try { localStorage.setItem('cixp-lang', lang); } catch {}
   };
   let saved = null;
@@ -396,9 +628,36 @@ node panel/start.js</pre>
   const pick = query || saved || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en');
   set(pick === 'pt' || pick === 'pt-BR' ? 'pt-BR' : 'en');
   buttons.forEach(b => b.addEventListener('click', () => set(b.dataset.set)));
+  const menu = document.querySelector('.menu');
+  const close = () => menu.setAttribute('aria-expanded', 'false');
+  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true')));
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      close();
+      menu.focus();
+    }
+  });
+  if ('IntersectionObserver' in window && !motion.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('enter');
+        observer.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll('section .wrap').forEach(el => observer.observe(el));
+  }
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const text = document.getElementById(b.dataset.copy).textContent;
-    try { await navigator.clipboard.writeText(text); b.dataset.done = '1'; setTimeout(() => delete b.dataset.done, 1500); } catch {}
+    try { await navigator.clipboard.writeText(text); b.dataset.done = '1'; setTimeout(() => delete b.dataset.done, 1500); }
+    catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById(b.dataset.copy));
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
   }));
 })();
 </script>

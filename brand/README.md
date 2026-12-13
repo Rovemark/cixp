@@ -1,0 +1,47 @@
+# CIXP brand
+
+The CIXP identity follows the Rovemark family: graphite, ivory and one accent blue, Manrope for text and IBM Plex Mono for labels.
+
+## Symbol
+
+Three identical arcs, turned 120 degrees apart, form one ring. Each arc is an independent peer. None of them sits in the center, and the ring only closes when all three are present.
+
+| File | Use |
+|---|---|
+| [logo/cixp-logo.svg](logo/cixp-logo.svg) | Symbol and wordmark on light backgrounds |
+| [logo/cixp-logo-white.svg](logo/cixp-logo-white.svg) | Symbol and wordmark on dark backgrounds |
+| [logo/cixp-symbol.svg](logo/cixp-symbol.svg) | Symbol alone, graphite |
+| [logo/cixp-symbol-white.svg](logo/cixp-symbol-white.svg) | Symbol alone, ivory |
+| [logo/cixp-symbol-blue.svg](logo/cixp-symbol-blue.svg) | Symbol alone, blue |
+| [logo/favicon.svg](logo/favicon.svg) | Browser tab icon |
+| [logo/logo-sheet.png](logo/logo-sheet.png) | Lockups and the 16, 32 and 64 px reductions |
+| [logo/concepts.png](logo/concepts.png) | The three studies the symbol was chosen from |
+
+The wordmark is drawn as paths, so it needs no installed font.
+
+## Colors
+
+| Token | Value |
+|---|---|
+| Graphite | `#111318` |
+| Ivory | `#f4f1ea` |
+| Page | `#f6f3ec` |
+| Blue | `#3455e8` |
+| Band | `#101217` |
+| Muted | `#5f6470` |
+
+Blue marks action and emphasis only. The full set of tokens lives in [site/brand.css](../site/brand.css).
+
+## Art
+
+The images in [art/](art/) were generated with an image model from written prompts and contain no text or logos: the mycelium ring used behind the headline, the ivory plate with three peers, and the roots under the forest floor.
+
+## README images
+
+Every image in the README is an HTML page in [readme-src/](readme-src/) rendered by headless Chrome. To rebuild all six after changing a page:
+
+```sh
+bash brand/readme-src/render.sh   # needs Google Chrome and ImageMagick 7
+```
+
+Fonts are in [site/fonts/](../site/fonts/) under the SIL Open Font License.

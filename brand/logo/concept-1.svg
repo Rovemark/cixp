@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="#111318" role="img" aria-labelledby="title">
+  <title id="title">CIXP · Órbita</title>
+  <path id="peer" d="M487.14 276A232 232 0 0 1 157.75 466.17L169.4 366A140 140 0 0 0 382.49 316Z"/>
+  <use href="#peer" transform="rotate(120 256 256)"/>
+  <use href="#peer" transform="rotate(240 256 256)"/>
+</svg>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Three strategies, 128 write schedules</title>
+<link rel="stylesheet" href="print.css">
+<body class="plate">
+<header>
+  <div><p class="eyebrow">CIXP / Cache Lab</p><h1>Three strategies, 128 write schedules</h1></div>
+  <img src="../logo/cixp-logo.svg" alt="CIXP">
+</header>
+<table>
+  <thead><tr><th>Strategy</th><th>Origin requests</th><th>Stale reads</th><th>Correct runs</th></tr></thead>
+  <tbody>
+    <tr class="direct">
+      <th>Always read the origin</th>
+      <td><div class="bar" style="--length:100%">1,024</div></td>
+      <td><div class="bar" style="--length:0%">0</div></td>
+      <td>128 of 128</td>
+    </tr>
+    <tr class="retain">
+      <th>Keep the cached value</th>
+      <td><div class="bar" style="--length:12.5%">128</div></td>
+      <td><div class="bar" style="--length:75.0977%">769</div></td>
+      <td>1 of 128</td>
+    </tr>
+    <tr class="invalidate">
+      <th>Invalidate on each write</th>
+      <td><div class="bar" style="--length:56.25%">576</div></td>
+      <td><div class="bar" style="--length:0%">0</div></td>
+      <td>128 of 128</td>
+    </tr>
+  </tbody>
+</table>
+<footer>Both scales run from 0 to 1,024. Each schedule includes eight reads.</footer>
+</body>
+</html>

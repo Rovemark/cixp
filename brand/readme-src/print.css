@@ -1,0 +1,44 @@
+@import "../../site/brand.css";
+body{width:100vw;height:100vh;overflow:hidden}
+.cover{background:linear-gradient(#05070d,#0c0e12);color:var(--ivory);text-align:center;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../art/hero-ring.jpg) center -121px/1200px auto no-repeat;mix-blend-mode:screen;mask-image:linear-gradient(#0005 45%,#0005 52%,black 60%)}
+.cover::after{content:"";position:absolute;width:596px;height:596px;left:50%;top:459px;border:1px solid #a7afff24;box-shadow:0 0 0 102px #0c0e1201,0 0 0 103px #a7afff18;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;mask-image:linear-gradient(transparent 8%,black 33%)}
+.cover img{position:absolute;top:32px;left:42px;width:102px}
+.cover h1{padding-top:37px;font-size:80px;line-height:1}
+.cover p{margin:24px auto 0;color:#c9cdd8;width:520px;font-size:18px;line-height:1.45;text-wrap:balance}
+.social::before{background-size:680px auto;background-position:center -66px;mask-image:linear-gradient(#0005 46%,black 53%)}
+.social::after{top:260px;width:330px;height:330px}
+.social img{width:66px;top:17px;left:22px}
+.social h1{font-size:46px;padding-top:60px}
+.social .label{position:absolute;right:23px;top:21px;font:14px var(--mono);letter-spacing:.13em}
+.plate{padding:40px 44px;display:flex;flex-direction:column;gap:28px}
+header{display:flex;align-items:center;justify-content:space-between}
+header img{width:96px}
+h1{font-size:44px}
+.eyebrow{margin-bottom:10px}
+ol{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;padding:0}
+li,table{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-md)}
+li{position:relative;display:flex;flex-direction:column;padding:23px 21px;height:314px}
+li:not(:last-child)::after{content:'';position:absolute;left:100%;top:49%;width:29px;height:14px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 14'%3E%3Cpath d='M0 7H27M21 1l6 6-6 6' fill='none' stroke='%233455e8' stroke-width='1.6'/%3E%3C/svg%3E")}
+.step{display:flex;align-items:center;justify-content:space-between;color:var(--blue-strong);font:14px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+svg{width:30px;height:30px;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:28px;margin:21px 0 12px}
+li p{font-size:17px;line-height:1.45;color:#424857}
+small{font:13px var(--mono);border-top:1px solid var(--line);padding-top:13px;margin-top:auto;color:var(--blue-strong)}
+footer{display:flex;align-items:center;gap:10px;font-size:17px;color:var(--muted)}
+footer svg{width:22px;height:22px}
+table{width:100%;text-align:left;overflow:hidden;border-spacing:0;table-layout:fixed}
+td,th{padding:25px 22px}
+thead th{font:14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+thead th:first-child{width:27%}
+thead th:last-child{width:18%;text-align:right}
+tbody th{font-weight:600;font-size:20px;letter-spacing:-.025em}
+tbody td,tbody th{border-top:1px solid var(--line)}
+td{font:19px var(--mono);text-align:right}
+.invalidate{background:#edf0ff;color:var(--blue-strong)}
+.invalidate th{box-shadow:inset 4px 0 var(--blue)}
+.bar{display:grid;align-items:center;grid-template-columns:1fr 64px;gap:10px}
+.bar::before{content:'';height:14px;border-radius:3px;background:linear-gradient(to right,var(--fill) var(--length),#1113180d var(--length))}
+.direct{--fill:var(--graphite)}
+.retain{--fill:var(--steel)}
+.invalidate{--fill:var(--blue)}

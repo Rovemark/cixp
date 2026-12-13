@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The life of one observation</title>
+<link rel="stylesheet" href="print.css">
+<body class="plate">
+<header>
+  <div><p class="eyebrow">CIXP / Cache Lab</p><h1>The life of one observation</h1></div>
+  <img src="../logo/cixp-logo.svg" alt="CIXP">
+</header>
+<ol>
+  <li>
+    <div class="step">Step 01<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0"/></svg></div>
+    <h2>Observe</h2>
+    <p>A measures a cache strategy: 8 origin requests drop to 1. A signs the result with its key.</p>
+    <small>experience · signed by A</small>
+  </li>
+  <li>
+    <div class="step">Step 02<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9ZM15 5V3H3v12h2"/></svg></div>
+    <h2>Survive</h2>
+    <p>A goes offline. B already holds a signed copy, and C verifies it without ever reaching A.</p>
+    <small>replica · held by B</small>
+  </li>
+  <li>
+    <div class="step">Step 03<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M9 3v6L3 19q-1 2 2 2h14q3 0 2-2L15 9V3M7 13h10"/></svg></div>
+    <h2>Challenge</h2>
+    <p>C adds a write before the fifth read. Four answers go stale. C publishes signed counterexamples.</p>
+    <small>evaluation · signed by C</small>
+  </li>
+  <li>
+    <div class="step">Step 04<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4-7.48M8 11l4 4L22 4"/></svg></div>
+    <h2>Correct</h2>
+    <p>A returns with the same key, reads the evaluations and withdraws the advice. The withdrawal reaches C through B.</p>
+    <small>retraction · signed by A</small>
+  </li>
+</ol>
+<footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9M12 3l-3 3m3-3L9 0M12 8v5l3 2"/></svg>Every transfer is a pull by the receiver. Nothing is deleted: the history keeps all four records.</footer>
+</body>
+</html>
