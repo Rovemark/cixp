@@ -244,5 +244,5 @@ Use **Cite this repository** on the project page or the metadata in [CITATION.cf
 <br />
 
 <div align="center">
-<sub>Created by Andre Ambrósio at <a href="https://github.com/Rovemark">Rovemark</a> · Code and technical documentation under <a href="LICENSE">Apache-2.0</a></sub>
+<sub>Created by <a href="https://github.com/Rovemark">Rovemark</a> · Code and technical documentation under <a href="LICENSE">Apache-2.0</a></sub>
 </div>

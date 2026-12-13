@@ -244,5 +244,5 @@ Use o botão **Cite this repository** na página do projeto ou os metadados do [
 <br />
 
 <div align="center">
-<sub>Idealização de Andre Ambrósio na <a href="https://github.com/Rovemark">Rovemark</a> · Código e documentação técnica sob <a href="LICENSE">Apache-2.0</a></sub>
+<sub>Criado pela <a href="https://github.com/Rovemark">Rovemark</a> · Código e documentação técnica sob <a href="LICENSE">Apache-2.0</a></sub>
 </div>
