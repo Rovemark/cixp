@@ -12,7 +12,11 @@ const assets = new Map([
   [session + 'lab.css', ['text/css', 'lab.css']],
   [session + 'messages.js', ['text/javascript', 'messages.js']],
   [session + 'lab.js', ['text/javascript', 'lab.js']],
-  [session + 'forest', ['image/png', '../assets/forest.png']]
+  [session + 'art', ['image/jpeg', '../site/img/hero-ring.jpg']],
+  [session + 'favicon.svg', ['image/svg+xml', '../site/favicon.svg']],
+  [session + 'fonts/Manrope-Regular.ttf', ['font/ttf', '../site/fonts/Manrope-Regular.ttf']],
+  [session + 'fonts/Manrope-SemiBold.ttf', ['font/ttf', '../site/fonts/Manrope-SemiBold.ttf']],
+  [session + 'fonts/IBMPlexMono-Regular.ttf', ['font/ttf', '../site/fonts/IBMPlexMono-Regular.ttf']]
 ]);
 let running = false;
 const server = createServer(async (req, res) => {
